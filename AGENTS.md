@@ -55,7 +55,9 @@
   pre-registered volatility-forecasting benchmark). VolArena's figures come from `src/content/bench/volarena-v1.json`, a
   copy of the repo's frozen `docs/findings.json` (commit in `volarena.ts`): always call them backtest, descriptive; never
   "beats" without "in backtest"; the confirmatory test is the live one (first look 2027-02-27). Third card: the Monte Carlo GPU pricer,
-  linking to its note (no case study); it always says the GPU model was not recorded and the speed-up is indicative.
+  linking to its note (no case study). Its figures come from `src/content/bench/pricer.ts`, a copy of the repo's
+  `results/gpu-rtx4050-laptop.json`: every timing names its card (RTX 4050 Laptop GPU, shared, float64) and its date.
+  A run on another card (for example a Tesla T4) goes on the site only once its result file is in the repository.
   "More work" lists Risk Monitoring Dashboard, hikaya and the market data pipeline (code public, service not hosted:
   say so; its old URLs still redirect (307) to `#work`): a name, a sentence, a repository link, no figures. Any other
   project gets a place only once it ships, after a GitHub audit; no placeholder.
@@ -100,7 +102,7 @@
 - `src/lib/crc.ts`: CRC-32/MPEG-2 (checked against `0x0376E6E7`); `src/lib/radioframe.ts`: the illustrative frame.
   `src/lib/seo.ts`: canonical host, hreflang, JSON-LD. `src/lib/format.ts`: cached number formatters, `fill`.
 - `src/content/bench/*.json`: measured benchmark runs (source of the results table and histogram), checked by
-  `bench.test.ts`; `src/content/bench/pricer.ts`: the GPU pricer's notebook timings.
+  `bench.test.ts`; `src/content/bench/pricer.ts`: the GPU pricer's recorded benchmark (machine named), checked by `pricer.test.ts`.
 - `components/figures/*`: figures referenced by id from case-study blocks (`Figure.tsx` maps ids).
 - Share images are generated per page (`opengraph-image.tsx` next to each route; `src/lib/og.tsx`).
 - `src/lib/feed.ts`: RSS feed of the notes, served at `/writing/feed.xml` in each language.

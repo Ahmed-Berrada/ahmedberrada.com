@@ -145,7 +145,7 @@ export const en = {
       title: "Monte Carlo option pricer",
       plain: "European option prices on CPU and GPU, each checked against the exact Black-Scholes price.",
       facts: [
-        "The same 100 million-path simulation in pure Python, in vectorised NumPy and on a GPU with CuPy; the chart gives the timings. The GPU model was not recorded, so read the speed-up as indicative.",
+        "The same 100 million-path pricing with NumPy on one CPU thread, then on a laptop GPU with CuPy and with a hand-written CUDA kernel; the chart gives the time per path and names the machine. A laptop card shared with the desktop: read it as an order of magnitude.",
         "Every estimate comes with its standard error and its distance to the closed form: a fast pricer that is wrong shows at once.",
       ],
       note: "Read the note",
@@ -153,14 +153,14 @@ export const en = {
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",
     },
     pricerChart: {
-      python: "Pure Python",
-      pythonStack: "loops",
       numpy: "NumPy",
-      numpyStack: "vectorised CPU",
+      numpyStack: "one CPU thread",
       cupy: "CuPy",
-      cupyStack: "CUDA GPU",
+      cupyStack: "GPU, array expressions",
+      numba: "Numba CUDA",
+      numbaStack: "GPU, hand-written kernel",
       faster: "{n}× faster than NumPy",
-      caption: "Same simulation, wall-clock time, linear scale.",
+      caption: "Time per simulated path, 100 million paths, float64, linear scale. {gpu} (a laptop card, shared with the desktop) and {cpu}, {date}.",
     },
     orderBookUi: {
       live: "LIVE",

@@ -143,7 +143,7 @@ export const fr: Dict = {
       title: "Pricer d'options Monte Carlo",
       plain: "Des prix d'options européennes sur CPU et GPU, chacun comparé au prix exact de Black-Scholes.",
       facts: [
-        "La même simulation de 100 millions de trajectoires en Python pur, en NumPy vectorisé et sur GPU avec CuPy ; le graphique donne les temps. Le modèle du GPU n'a pas été noté : l'accélération est indicative.",
+        "Le même calcul sur 100 millions de trajectoires avec NumPy sur un thread CPU, puis sur un GPU de portable avec CuPy et avec un noyau CUDA écrit à la main ; le graphique donne le temps par trajectoire et nomme la machine. Une carte de portable partagée avec le bureau : à lire comme un ordre de grandeur.",
         "Chaque estimation vient avec son erreur standard et son écart à la formule fermée : un pricer rapide mais faux se voit tout de suite.",
       ],
       note: "Lire la note",
@@ -151,14 +151,14 @@ export const fr: Dict = {
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",
     },
     pricerChart: {
-      python: "Python pur",
-      pythonStack: "boucles",
       numpy: "NumPy",
-      numpyStack: "CPU vectorisé",
+      numpyStack: "un thread CPU",
       cupy: "CuPy",
-      cupyStack: "GPU CUDA",
+      cupyStack: "GPU, expressions de tableaux",
+      numba: "Numba CUDA",
+      numbaStack: "GPU, noyau écrit à la main",
       faster: "{n}× plus rapide que NumPy",
-      caption: "Même simulation, temps écoulé à l'horloge, échelle linéaire.",
+      caption: "Temps par trajectoire simulée, 100 millions de trajectoires, float64, échelle linéaire. {gpu} (une carte de portable, partagée avec le bureau) et {cpu}, {date}.",
     },
     orderBookUi: {
       live: "EN DIRECT",
