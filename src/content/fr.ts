@@ -45,6 +45,8 @@ export const fr: Dict = {
       run: "{s} s avant {station}",
       hint: "Survolez le graphique pour lire l'horaire.",
       hintTouch: "Touchez le graphique pour lire l'horaire.",
+      pause: "pause",
+      play: "lecture",
       aria: "Un graphique de circulation en direct de la ligne Crosstown de New York, avec un horaire illustratif : chaque ligne est un train qui circule entre les 21 gares, de Court Sq à Church Av. Le survol du graphique donne l'horaire.",
     },
   },

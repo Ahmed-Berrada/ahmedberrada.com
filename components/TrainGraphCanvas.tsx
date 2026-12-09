@@ -26,6 +26,8 @@ interface Labels {
   hint: string;
   hintTouch: string;
   aria: string;
+  pause: string;
+  play: string;
 }
 
 
@@ -43,6 +45,9 @@ const TOUCH_HOLD_MS = 2500;
 export default function TrainGraphCanvas({ labels, stations }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
+  // The reader can stop the timetable (WCAG 2.2.2): the graph keeps its last frame and still answers the pointer.
+  const [paused, setPaused] = useState(false);
+  const still = reduced || paused;
   const [graph] = useState(() => new TrainGraph(41, stations.length));
   const namesRef = useRef(stations);
   useEffect(() => {
@@ -176,13 +181,20 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
         drawTrain(tr, tLeft, tRight);
       }
       ctx.globalAlpha = 1;
-      if (hit) {
+      // One train always stands out, so the eye has a way in: the one under the pointer, else the latest to leave.
+      let marked = hit?.tr ?? null;
+      if (!marked) {
+        for (const tr of g.trains) {
+          if (g.positionAt(tr, s.now) !== null && (!marked || tr.path[0].t > marked.path[0].t)) marked = tr;
+        }
+      }
+      if (marked) {
         ctx.strokeStyle = colors.accent;
-        ctx.lineWidth = 7;
-        drawTrain(hit.tr, tLeft, tRight);
+        ctx.lineWidth = hit ? 7 : 5;
+        drawTrain(marked, tLeft, tRight);
         ctx.strokeStyle = colors.ink;
         ctx.lineWidth = 1.8;
-        drawTrain(hit.tr, tLeft, tRight);
+        drawTrain(marked, tLeft, tRight);
       }
 
       // "Now" edge: where the timetable is being written
@@ -292,7 +304,7 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
     ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
-      if (e.isIntersecting && !reduced) {
+      if (e.isIntersecting && !still) {
         last = performance.now();
         raf = requestAnimationFrame(loop);
       }
@@ -302,7 +314,7 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
     resize();
 
     let release = 0;
-    const update = () => (reduced ? draw() : (s.dirty = true));
+    const update = () => (still ? draw() : (s.dirty = true));
     const move = (e: PointerEvent) => {
       window.clearTimeout(release);
       const r = canvas.getBoundingClientRect();
@@ -335,11 +347,18 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       canvas.removeEventListener("pointerdown", move);
       canvas.removeEventListener("pointerleave", leave);
     };
-  }, [reduced, graph]);
+  }, [still, graph]);
 
   return (
     <div className="relative flex h-full w-full flex-col">
-      <p className="mb-2 font-mono text-[11px] text-muted">{labels.title}</p>
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p className="font-mono text-[11px] text-muted">{labels.title}</p>
+        {!reduced && (
+          <button type="button" className="demo-button demo-button-quiet" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+            {paused ? labels.play : labels.pause}
+          </button>
+        )}
+      </div>
       <canvas ref={canvasRef} className="block min-h-0 w-full flex-1 touch-pan-y" role="img" aria-label={labels.aria} />
       {/* Below the graph on small screens, over its bottom edge where there is room. */}
       <p className="pointer-events-none mt-2 text-right text-sm text-muted xl:absolute xl:right-10 xl:bottom-[10px] xl:mt-0">

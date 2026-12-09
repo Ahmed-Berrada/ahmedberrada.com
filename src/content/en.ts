@@ -47,6 +47,8 @@ export const en = {
       run: "{s} s to {station}",
       hint: "Move the pointer over the graph to read the timetable.",
       hintTouch: "Touch the graph to read the timetable.",
+      pause: "pause",
+      play: "play",
       aria: "A live train graph of New York's Crosstown line, with an illustrative timetable: each line is a train running between the 21 stations from Court Sq to Church Av. Moving the pointer reads the timetable.",
     },
   },
