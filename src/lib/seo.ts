@@ -9,6 +9,8 @@ export const LINKS = {
   github: "https://github.com/Ahmed-Berrada",
   linkedin: "https://www.linkedin.com/in/ahmed-berrada-293015257/",
   email: "ahmed.berrada@proton.me",
+  /** A 15-minute call, booked on cal.com. A plain link: an embedded widget would need the CSP widened. */
+  booking: "https://cal.com/ahmedberrada/15min",
 } as const;
 
 /** Path of `path` ("/" or "/work/x") in `lang`. English lives at the root, French under /fr. */

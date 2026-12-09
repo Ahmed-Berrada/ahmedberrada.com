@@ -105,6 +105,20 @@ for (const [from, to, status] of [
     .then(() => true, () => false);
   check(finished, "Monte Carlo demo runs to 1,000,000 paths");
 
+  // The ten-second answer must fit a small laptop screen: name, role, availability, proof and the actions.
+  for (const home of ["/", "/fr"]) {
+    const fold = await context.newPage();
+    await fold.setViewportSize({ width: 1280, height: 720 });
+    await fold.goto(BASE + home, { waitUntil: "networkidle" });
+    const bottom = await fold.evaluate(() => Math.max(...[...document.querySelectorAll("#top a")].map((a) => a.getBoundingClientRect().bottom)));
+    check(bottom <= 720, `hero actions above the fold at 1280x720 on ${home} (bottom at ${Math.round(bottom)} px)`);
+    // the nav marks the section being read
+    await fold.evaluate(() => document.getElementById("contact").scrollIntoView({ behavior: "instant" }));
+    const marked = await fold.locator('nav [aria-current="location"]').first().waitFor({ timeout: 3000 }).then(() => true, () => false);
+    check(marked, `nav marks the current section on ${home}`);
+    await fold.close();
+  }
+
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   const book = page.getByRole("button", { name: /^run$/ });
   await book.scrollIntoViewIfNeeded();

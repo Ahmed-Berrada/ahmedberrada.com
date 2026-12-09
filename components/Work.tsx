@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LiveOrderBook from "./LiveOrderBook";
 import PhoneReveal from "./PhoneReveal";
+import SpeedupChart from "./SpeedupChart";
 import VolRatios, { VolSummary } from "./figures/VolRatios";
 import { localPath } from "@/src/lib/seo";
 import type { Dict } from "@/src/content";
@@ -111,6 +112,36 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
             <VolSummary title={t.volarena.summaryTitle} item={t.volarena.summaryItem} lang={lang} />
           </div>
         </Project>
+
+        <Project
+          lang={lang}
+          title={t.pricer.title}
+          plain={t.pricer.plain}
+          facts={t.pricer.facts}
+          links={[
+            { label: t.pricer.note, href: "/writing/monte-carlo-against-black-scholes", internal: true },
+            { label: t.pricer.repo, href: "https://github.com/Ahmed-Berrada/Monte-Carlo-Option-Pricing" },
+          ]}
+        >
+          <div className="max-w-2xl">
+            <SpeedupChart t={t.pricerChart} lang={lang} />
+          </div>
+        </Project>
+
+        {/* Smaller projects: a name, a sentence and the code. No figures. */}
+        <div className="mt-12 border-t border-line pt-10 md:mt-16">
+          <h3 className="font-display text-2xl font-medium tracking-tight">{t.more.title}</h3>
+          <ul className="mt-5 grid gap-x-12 gap-y-6 md:grid-cols-3">
+            {t.more.items.map((m) => (
+              <li key={m.href}>
+                <a href={m.href} target="_blank" rel="noreferrer" className="link link-tap font-medium">
+                  {m.name}
+                </a>
+                <p className="mt-1 text-[15px] leading-relaxed text-pretty text-ink-2">{m.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

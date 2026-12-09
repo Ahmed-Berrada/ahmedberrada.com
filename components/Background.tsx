@@ -4,7 +4,7 @@ import type { Dict } from "@/src/content";
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-line pt-5">
-      <h3 className="font-mono text-xs text-muted">{title}</h3>
+      <p className="text-sm font-medium text-ink-2">{title}</p>
       <div className="mt-3 text-[15px] leading-relaxed text-ink-2">{children}</div>
     </div>
   );
@@ -23,20 +23,27 @@ export default function Background({ t }: { t: Dict["background"] }) {
     </dl>
   );
   return (
-    <section id="background" className="border-t border-line-2 py-14 md:py-20">
+    <section id="about" className="border-t border-line-2 py-14 md:py-20">
+      {/* links to the section's earlier name still land here */}
+      <span id="background" />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <h2 className="mb-10 font-display text-[clamp(38px,4.5vw,64px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
+        <h2 className="font-display text-[clamp(38px,4.5vw,64px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
+        <p className="mt-5 mb-10 max-w-[40rem] text-lg leading-relaxed text-pretty text-ink-2">{t.intro}</p>
         <MetroMap stops={t.stops} lines={t.lines} label={t.metroLabel} />
         <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-[1fr_1.4fr_0.8fr] lg:gap-12">
           <Block title={t.educationTitle}>
             <p>{t.education}</p>
+            <p className="mt-3">
+              <span className="font-medium text-ink">{t.certificationTitle}: </span>
+              {t.certification}
+            </p>
           </Block>
           {/* Reference material: open on wider screens, one tap away on a phone. */}
           <div className="hidden md:block">
             <Block title={t.toolsTitle}>{tools}</Block>
           </div>
           <details className="group border-t border-line pt-5 md:hidden">
-            <summary className="link-tap flex cursor-pointer list-none items-center justify-between font-mono text-xs text-muted">
+            <summary className="link-tap flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink-2">
               {t.toolsTitle}
               <span aria-hidden className="text-base leading-none text-ink transition-transform group-open:rotate-45">+</span>
             </summary>

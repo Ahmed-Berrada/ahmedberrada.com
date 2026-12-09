@@ -5,7 +5,7 @@ export const fr: Dict = {
   meta: {
     homeTitle: "Ahmed Berrada, ingénieur logiciel et IA",
     homeDescription:
-      "Ingénieur logiciel & IA : logiciel ferroviaire critique chez Siemens Mobility, moteurs de trading. Disponible pour un CDI à Paris dès septembre 2027.",
+      "Ingénieur logiciel & IA : moteurs de trading et logiciel ferroviaire critique chez Siemens Mobility. Disponible pour un CDI dès septembre 2027.",
     jobTitle: "Ingénieur logiciel et IA",
     person: "Ingénieur logiciel et IA. Alternant chez Siemens Mobility sur la ligne Crosstown de New York, élève-ingénieur à l'ESIEA (2027). Disponible pour un CDI à partir de septembre 2027, à Paris ou à l'étranger.",
     writingTitle: "Articles, Ahmed Berrada",
@@ -16,7 +16,7 @@ export const fr: Dict = {
     siemens: "Siemens",
     work: "Projets",
     writing: "Articles",
-    background: "Parcours",
+    background: "À propos",
     contact: "Contact",
     linkedin: "LinkedIn",
     github: "GitHub",
@@ -26,20 +26,15 @@ export const fr: Dict = {
     switchShort: "EN",
     switchLabel: "Read in English",
     switchLang: "en",
-    progress: "Progression dans la page",
-    railStart: "Début",
   },
   hero: {
     name: "Ahmed Berrada",
-    role: "Ingénieur logiciel & IA. Je construis des systèmes qui doivent fonctionner, de la signalisation du métro de New York aux moteurs de trading.",
+    role: "Ingénieur logiciel & IA. Je construis des systèmes de trading et de marché qui doivent être justes d'abord, rapides ensuite.",
     open: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
-    status: "Élève-ingénieur en dernière année à l'ESIEA, majeure intelligence artificielle, et alternant ingénieur logiciel chez Siemens Mobility. Français, anglais et arabe.",
     proof: "Chez Siemens Mobility, j'ai construit l'outil qui teste le logiciel radio du métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
-    thesis: ["D'abord juste.", "Ensuite rapide."],
     email: "M'écrire",
     cv: "CV (PDF)",
-    linkedin: "LinkedIn",
-    cvOther: "CV in English",
+    booking: "Réserver un appel de 15 min",
     graph: {
       title: "Ligne Crosstown, New York. Horaire illustratif",
       train: "train {id} {dir}",
@@ -52,6 +47,14 @@ export const fr: Dict = {
       aria: "Un graphique de circulation en direct de la ligne Crosstown de New York, avec un horaire illustratif : chaque ligne est un train qui circule entre les 21 gares, de Court Sq à Church Av. Le survol du graphique donne l'horaire.",
     },
   },
+  proof: {
+    label: "Trois chiffres, chacun avec sa source",
+    items: [
+      { value: "1,8 µs", text: "99e centile du temps d'appariement d'une commande dans le moteur Java, sur une machine partagée à 4 vCPU.", source: "Order Book", href: "#work" },
+      { value: "300+", text: "scénarios de test livrés avec une version de la passerelle radio du métro de New York.", source: "Siemens Mobility", href: "#siemens" },
+      { value: "1 331", text: "heures de backtest sur cinq modèles de prévision IA. Le test en direct, pré-enregistré, rend son premier verdict le 27 février 2027.", source: "VolArena", href: "#work" },
+    ],
+  },
   siemens: {
     since: "Depuis septembre 2025, alternance jusqu'en août 2027",
     title: "Siemens Mobility",
@@ -63,7 +66,7 @@ export const fr: Dict = {
       { text: "Développement du simulateur, le CRG Message Generator : il joue les équipements bord et sol, avec plus de 200 types de messages." },
       { text: "Mise en place de la plateforme de test avec l'équipe : Git, GitLab CI/CD, et la passerelle virtualisée avec QEMU/KVM. Je suis responsable du banc de test." },
       { text: "Une bibliothèque de scénarios en mots-clés métier (Robot Framework), pour que des non-développeurs écrivent leurs propres tests." },
-      { when: "nov. 2026", text: "Livré pour la version 4.2 du CRG : plus de 300 scénarios, utilisés par 9 personnes à Châtillon et à Pune." },
+      { when: "nov. 2026", text: "Livré pour la version 4.2 du CRG, utilisé par 9 personnes à Châtillon et à Pune." },
     ],
     caseCta: "Comment fonctionne le banc de test",
     radio: {
@@ -107,7 +110,7 @@ export const fr: Dict = {
         "Le cœur d'une plateforme de négociation en Java 21, construit pour être juste d'abord : ordres en FIX 4.4 ou en REST, chacun journalisé avant d'être apparié, et l'état exact reconstruit après un crash.",
       facts: [
         "Vérifié par des tests de propriétés, un modèle de référence, un test de crash avec SIGKILL et des tests de session FIX sur un vrai socket, avec des seuils de couverture et de score de mutation en CI.",
-        "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul (p99 1,8 µs) sur une machine partagée à 4 vCPU ; c'est l'écriture sur disque, pas l'appariement, qui fixe la limite. Le prototype C++, archivé, tournait à 149 ns médianes par opération sur un portable.",
+        "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul, sur une machine partagée à 4 vCPU ; c'est l'écriture sur disque, pas l'appariement, qui fixe la limite. Le prototype C++, archivé, tournait à 149 ns médianes par opération sur un portable.",
       ],
       demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet.",
       repo: "Order_Book sur GitHub",
@@ -119,7 +122,7 @@ export const fr: Dict = {
       plain:
         "Les nouveaux modèles de prévision IA battent-ils vraiment les modèles financiers classiques sur la volatilité, une fois le test impossible à truquer ? Un benchmark en direct et pré-enregistré sur le Bitcoin, l'Ether et Solana.",
       facts: [
-        "Pour l'instant, dans un backtest sur 1 331 heures postérieures à la sortie de chaque modèle : à une heure, les cinq modèles de fondation ont une perte moyenne plus basse qu'un log-HAR saisonnier sur le Bitcoin et Solana, mais seul Chronos-2 sur l'Ether. À une semaine, face à un log-HAR simple, aucun.",
+        "Pour l'instant, dans un backtest sur des heures postérieures à la sortie de chaque modèle : à une heure, les cinq modèles de fondation ont une perte moyenne plus basse qu'un log-HAR saisonnier sur le Bitcoin et Solana, mais seul Chronos-2 sur l'Ether. À une semaine, face à un log-HAR simple, aucun.",
         "Une prévision ne compte que si deux autorités extérieures l'ont horodatée avant l'ouverture de sa fenêtre. En direct depuis le 29 novembre 2026 ; premier regard confirmatoire le 27 février 2027. Article en brouillon.",
       ],
       summaryTitle: "À une heure, en backtest : modèles dont la perte moyenne est plus basse que la référence",
@@ -127,7 +130,23 @@ export const fr: Dict = {
       leaderboard: "Classement en direct",
       repo: "VolArena sur GitHub",
     },
+    more: {
+      title: "Autres projets",
+      items: [
+        { name: "Risk Monitoring Dashboard", text: "Le risque d'un portefeuille de trois actifs : VaR et CVaR, drawdown, volatilité GARCH, détection de régimes et stress tests.", href: "https://github.com/Ahmed-Berrada/Risk-Monitoring-Dashboard" },
+        { name: "hikaya", text: "Dictée et notes de réunion en local, en anglais et en français, un fork de Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
+        { name: "Market data pipeline", text: "Des données actions et crypto dans TimescaleDB, avec Airflow et FastAPI. Le code est public ; le service n'est pas hébergé.", href: "https://github.com/Ahmed-Berrada/Market_data_pipeline" },
+      ],
+    },
     pricer: {
+      title: "Pricer d'options Monte Carlo",
+      plain: "Des prix d'options européennes sur CPU et GPU, chacun comparé au prix exact de Black-Scholes.",
+      facts: [
+        "La même simulation de 100 millions de trajectoires en Python pur, en NumPy vectorisé et sur GPU avec CuPy ; le graphique donne les temps. Le modèle du GPU n'a pas été noté : l'accélération est indicative.",
+        "Chaque estimation vient avec son erreur standard et son écart à la formule fermée : un pricer rapide mais faux se voit tout de suite.",
+      ],
+      note: "Lire la note",
+      repo: "Le pricer sur GitHub",
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",
     },
     pricerChart: {
@@ -185,7 +204,10 @@ export const fr: Dict = {
     feed: "Flux RSS",
   },
   background: {
-    title: "Parcours",
+    title: "À propos",
+    intro: "Élève-ingénieur en dernière année à l'ESIEA, majeure intelligence artificielle, et alternant ingénieur logiciel chez Siemens Mobility.",
+    certificationTitle: "Certification",
+    certification: "AWS Certified AI Practitioner (octobre 2026).",
     educationTitle: "Formation",
     education:
       "ESIEA, diplôme d'ingénieur (grade de master), informatique, majeure intelligence artificielle, 2022 à 2027. Cours : mathématiques (probabilités, statistiques, optimisation), algorithmique, développement logiciel, architecture.",
@@ -214,17 +236,16 @@ export const fr: Dict = {
   },
   contact: {
     title: "Vous recrutez pour septembre 2027 ?",
-    lede: "Je cherche un CDI à partir de septembre 2027, à Paris ou à l'étranger avec parrainage de visa : systèmes basse latence et de trading, infrastructure IA et ML, logiciel critique et outillage de test, ou conseil technologique et rôles produit proches de l'ingénierie. Disponible dès maintenant pour des entretiens, en français ou en anglais.",
+    lede: "Je cherche un CDI à partir de septembre 2027, à Paris ou à l'étranger avec parrainage de visa : systèmes de trading et faible latence d'abord, puis infrastructure IA et ML et logiciel critique. Disponible pour des entretiens dès maintenant, en français ou en anglais.",
+    booking: "Réserver un appel de 15 min",
     copy: "Copier",
     copied: "Copié",
     linkedin: "LinkedIn",
     github: "GitHub",
-    cvEn: "CV (English)",
-    cvFr: "CV (français)",
+    cv: "CV (PDF)",
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
     live: "Le graphique de circulation, la liaison radio, le carnet d'ordres et le pricer de ce site tournent en direct dans votre navigateur.",
   },
   notFound: {

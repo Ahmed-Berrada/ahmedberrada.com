@@ -5,13 +5,13 @@ import type { Dict } from "@/src/content";
 
 interface Props {
   t: Dict["contact"];
-  cvEn: string | null;
-  cvFr: string | null;
+  /** CV PDF in this page's language. Null when not published. */
+  cvHref: string | null;
 }
 
-/** Email first: a mail link, a copy button, the two profiles and the two CVs. No form to run or lose messages in.
+/** Email first: a mail link, a copy button, then one row: a 15-minute call, the CV and the two profiles. No form to run or lose messages in.
  * A server component: only the copy button and the headline are interactive. */
-export default function Contact({ t, cvEn, cvFr }: Props) {
+export default function Contact({ t, cvHref }: Props) {
   return (
     <section id="contact" className="border-t border-line-2 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -27,20 +27,18 @@ export default function Contact({ t, cvEn, cvFr }: Props) {
           <CopyEmail copy={t.copy} copied={t.copied} />
         </div>
         <p className="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+          <a href={LINKS.booking} target="_blank" rel="noreferrer" className="link link-tap font-medium">
+            {t.booking}
+          </a>
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="link link-tap">
             {t.linkedin}
           </a>
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="link link-tap">
             {t.github}
           </a>
-          {cvEn && (
-            <a href={cvEn} download className="link link-tap">
-              {t.cvEn}
-            </a>
-          )}
-          {cvFr && (
-            <a href={cvFr} download className="link link-tap">
-              {t.cvFr}
+          {cvHref && (
+            <a href={cvHref} download className="link link-tap">
+              {t.cv}
             </a>
           )}
         </p>
