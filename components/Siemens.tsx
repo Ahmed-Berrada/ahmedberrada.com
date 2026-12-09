@@ -25,7 +25,7 @@ export default function Siemens({ t, lang }: { t: Dict["siemens"]; lang: Lang })
         </div>
 
         <div>
-          <h3 className="font-mono text-xs text-muted">{t.pathLabel}</h3>
+          <p className="text-sm font-medium text-ink-2">{t.pathLabel}</p>
           <ol className="relative mt-6">
             {/* the line the steps hang on */}
             <span aria-hidden className="absolute top-2 bottom-2 left-[7px] w-0.5 bg-ink" />

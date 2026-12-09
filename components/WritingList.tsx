@@ -32,8 +32,7 @@ export function NoteList({ notes, t, lang, heading = "h3" }: { notes: Note[]; t:
 }
 
 /**
- * The home page's writing section: compact, one line per note (title and reading time), newest first, so it shows that
- * the work goes on without taking a screen. Summaries live on /writing.
+ * The home page's writing section: per note, the title, its one-line hook and its date, newest first.
  */
 export default function WritingList({ notes, t, lang }: { notes: Note[]; t: Dict["writing"]; lang: Lang }) {
   return (
@@ -58,10 +57,11 @@ export default function WritingList({ notes, t, lang }: { notes: Note[]; t: Dict
                 href={localPath(lang, `/writing/${n.slug}`)}
                 className="group grid gap-1 py-4 transition-colors duration-200 hover:bg-sunken sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6 md:-mx-3 md:px-3"
               >
-                <span className="font-display text-xl leading-snug font-medium group-hover:underline group-hover:decoration-line-2 group-hover:underline-offset-4">{n.title}</span>
-                <span className="text-sm text-muted tabular">
-                  {n.minutes} {t.minutes}
+                <span>
+                  <span className="block font-display text-xl leading-snug font-medium group-hover:underline group-hover:decoration-line-2 group-hover:underline-offset-4">{n.title}</span>
+                  <span className="mt-1 hidden max-w-[40rem] text-[15px] leading-relaxed text-pretty text-ink-2 sm:block">{n.summary}</span>
                 </span>
+                <span className="text-sm text-muted tabular">{formatDate(n.date, lang)}</span>
               </Link>
             </li>
           ))}
