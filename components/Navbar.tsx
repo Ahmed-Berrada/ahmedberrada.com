@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useActiveSection } from "@/src/lib/useActiveSection";
 import { useScrolledPast } from "@/src/lib/useInView";
 import { LINKS, localPath } from "@/src/lib/seo";
 import type { Dict } from "@/src/content";
@@ -15,6 +16,8 @@ interface Props {
   /** The CV PDF in this page's language, if it is published. */
   cvHref: string | null;
 }
+
+const SECTIONS = ["work", "siemens", "writing", "about", "contact"] as const;
 
 export default function Navbar({ t, lang, altPath, cvHref }: Props) {
   const scrolled = useScrolledPast(12);
@@ -54,13 +57,16 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
     return href.endsWith("/writing") && pathname.includes("/writing");
   };
 
+  // In page order. `section` is the home-page section a link stands for, marked while it is being read.
   const links = [
-    { label: t.siemens, href: `${home}#siemens` },
-    { label: t.work, href: `${home}#work` },
-    { label: t.writing, href: localPath(lang, "/writing") },
-    { label: t.background, href: `${home}#background` },
-    { label: t.contact, href: `${home}#contact` },
+    { label: t.work, href: `${home}#work`, section: "work" },
+    { label: t.siemens, href: `${home}#siemens`, section: "siemens" },
+    { label: t.writing, href: localPath(lang, "/writing"), section: "writing" },
+    { label: t.background, href: `${home}#about`, section: "about" },
+    { label: t.contact, href: `${home}#contact`, section: "contact" },
   ];
+  const active = useActiveSection(SECTIONS);
+  const mark = (l: (typeof links)[number]) => (current(l.href) ? "page" : active === l.section ? "location" : undefined);
 
   return (
     <nav
@@ -79,8 +85,8 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
             <Link
               key={l.href}
               href={l.href}
-              aria-current={current(l.href) ? "page" : undefined}
-              className="text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              aria-current={mark(l)}
+              className="text-ink-2 transition-colors hover:text-ink aria-[current]:text-ink aria-[current]:underline aria-[current]:decoration-accent aria-[current]:decoration-2 aria-[current]:underline-offset-8"
             >
               {l.label}
             </Link>
