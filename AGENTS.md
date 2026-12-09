@@ -7,17 +7,22 @@
   number anywhere public, site or CV PDFs. Targets the
   best-paid roles (finance first, then AI and maths). Siemens Mobility is the flagship story; the slogan
   "Right first. Then fast." is a subtitle.
-- Home page, in this order: Hero (name largest, role, CDI line, Email / CV / LinkedIn, Crosstown graph) -> Siemens
-  (project + dated path) -> Work (Order Book, VolArena) -> Writing (compact list) -> Background (two-line
-  metro map + education, tools, languages) -> Contact. Only two interactive pieces on it (the VolArena figure is static): the hero graph and the
-  order-book demo (behind a button on phones). Every number appears once per depth: once on the home page, then in
-  detail in the case study (a card's figure may carry the numbers its facts summarise in words, never both). Keep it
-  short: about 5,200 px on desktop and under 9 phone screens with two cards (measure with a script, re-check after any
-  change to the home page). On phones the VolArena table becomes a three-line summary and the tools list folds away.
+- Home page, in this order: Hero (name largest, role with trading and market systems first, permanent-role line,
+  proof in plain words, Email / CV / a 15-minute call; Crosstown graph beside it; it must fit 1280x720, checked by the
+  smoke test) -> Proof strip (three figures, each linked to its section) -> Work (Order Book, VolArena, Monte Carlo
+  pricer, then a "More work" list) -> Siemens (project + dated path) -> Writing (title, hook, date) -> About (intro,
+  two-line metro map, education with the AWS certification, tools, languages; `#background` still lands there) ->
+  Contact (email, copy, then one row: call, LinkedIn, GitHub, CV). No scroll rail: the nav marks the section being
+  read (`src/lib/useActiveSection.ts`). Only two interactive pieces: the hero graph and the order-book demo (behind a
+  button on phones); the VolArena figure and the pricer chart are static. Every number appears once per depth: a
+  figure in the proof strip leaves its card (a card's figure may carry the numbers its facts summarise in words).
+  Length with three cards (owner's choice, 9 Dec 2026): about 5,950 px on desktop, about 10.5 phone screens; do not
+  let it grow.
 - Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, vitest. Deployed on Vercel.
 - Two languages: English at `/`, French under `/fr`. Route groups `(en)` and `(fr)/fr` each have their own root layout
   (`<html lang>`), both using `components/RootShell.tsx`. Pages are thin: they call `components/*Page.tsx` with a `lang`.
-- No contact form (removed on purpose): email, LinkedIn, GitHub and the two CV PDFs in `public/cv`.
+- No contact form (removed on purpose): email, a booking link (`LINKS.booking`, a plain cal.com link, never an embed),
+  LinkedIn, GitHub and the CV PDF of the page's language (`public/cv`).
 
 ## Content rules (the site's credibility depends on them)
 - All copy lives in `src/content`: `en.ts` is the source, `fr.ts` is typed against it (`Dict`), case studies in
@@ -42,13 +47,15 @@
   Say plainly what was his (the simulator, the test bench) and what was the team's; he does not write the safety code.
 - The C++ prototype pools its orders but is not allocation-free (id map, new levels, trade vectors): never claim
   "no allocation" for it. Name the benchmark's limits rather than hide them.
-- No invented testimonials, logos or client claims. The AWS certificate and the `/consulting` page are deliberately not on the site.
+- No invented testimonials, logos or client claims. The AWS Certified AI Practitioner line sits in About (owner's choice, 9 Dec 2026); the `/consulting` page stays off the site.
 - Projects shown: Order Book (Java engine leads, the archived C++ prototype in one line), then VolArena (live,
   pre-registered volatility-forecasting benchmark). VolArena's figures come from `src/content/bench/volarena-v1.json`, a
   copy of the repo's frozen `docs/findings.json` (commit in `volarena.ts`): always call them backtest, descriptive; never
-  "beats" without "in backtest"; the confirmatory test is the live one (first look 2027-02-27). Any further AI project
-  gets a card only once it ships, after a GitHub audit; no placeholder. The GPU pricer
-  lives only in its note. The market data pipeline was removed (not hosted); its URLs redirect (307) to `#work`.
+  "beats" without "in backtest"; the confirmatory test is the live one (first look 2027-02-27). Third card: the Monte Carlo GPU pricer,
+  linking to its note (no case study); it always says the GPU model was not recorded and the speed-up is indicative.
+  "More work" lists Risk Monitoring Dashboard, hikaya and the market data pipeline (code public, service not hosted:
+  say so; its old URLs still redirect (307) to `#work`): a name, a sentence, a repository link, no figures. Any other
+  project gets a place only once it ships, after a GitHub audit; no placeholder.
 - Case studies and notes end with `PageEnd` (next page, email, CV). Errors render `ErrorPage` per language; the 404 sits
   inside `SiteShell`.
 
