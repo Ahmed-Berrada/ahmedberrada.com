@@ -41,8 +41,11 @@
   record the hardware of the first run; the reproductions are from an HP ProBook 450 G7 (i7-10510U, powersave governor, no pinning).
 - Siemens work is internal: only what the CV says. Illustrative frames are labelled as such. No real frames or code.
   On Crosstown, Hitachi Rail is the CBTC contractor (public); Siemens Mobility supplies the radio gateway (the CRG), the
-  onboard radio equipment and the ATS. Say only Siemens' part, never describe a partner's scope, and do not claim
-  "Siemens' first 5G project" unless the manager confirms it. The tool's 9 users are the validation team in
+  onboard radio equipment and the ATS. Say only Siemens' part, never describe a partner's scope. The home page presents
+  it as "Siemens Mobility's first 5G project, first deployed on New York's subway" (owner's decision, 9 Dec 2026: he
+  takes responsibility for the claim; it is not publicly sourced, so keep that exact scope and never widen it to
+  "the first 5G metro" or to the whole CBTC system). The acronym CRG stays out of the hero, the proof strip and the
+  Siemens section of the home page; it lives in the case study. The tool's 9 users are the validation team in
   Châtillon and the software team in Pune (5 developers, 4 trained non-developers): never "9 engineers".
   Say plainly what was his (the simulator, the test bench) and what was the team's; he does not write the safety code.
 - The C++ prototype pools its orders but is not allocation-free (id map, new levels, trade vectors): never claim
