@@ -7,7 +7,7 @@ export const en = {
   meta: {
     homeTitle: "Ahmed Berrada, software and AI engineer",
     homeDescription:
-      "Software & AI engineer: safety-critical rail software at Siemens Mobility, trading engines. Open to a permanent role from September 2027.",
+      "Software & AI engineer: trading engines and safety-critical rail software at Siemens Mobility. Open to a permanent role from September 2027.",
     jobTitle: "Software and AI engineer",
     person: "Software and AI engineer. Apprentice at Siemens Mobility on New York's Crosstown line, ESIEA engineering student (2027). Open to a permanent role from September 2027, in Paris or abroad.",
     writingTitle: "Writing, Ahmed Berrada",
@@ -18,7 +18,7 @@ export const en = {
     siemens: "Siemens",
     work: "Work",
     writing: "Writing",
-    background: "Background",
+    background: "About",
     contact: "Contact",
     linkedin: "LinkedIn",
     github: "GitHub",
@@ -28,20 +28,15 @@ export const en = {
     switchShort: "FR",
     switchLabel: "Lire en français",
     switchLang: "fr",
-    progress: "Page progress",
-    railStart: "Start",
   },
   hero: {
     name: "Ahmed Berrada",
-    role: "Software & AI engineer. I build systems that have to work, from New York's subway signalling to trading engines.",
+    role: "Software & AI engineer. I build trading and market systems that have to be right first, then fast.",
     open: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
-    status: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility. French, English and Arabic.",
     proof: "At Siemens Mobility I built the tool that tests the radio software of New York's subway. The teams in France and India use it today.",
-    thesis: ["Right first.", "Then fast."],
     email: "Email me",
     cv: "CV (PDF)",
-    linkedin: "LinkedIn",
-    cvOther: "CV en français",
+    booking: "Book a 15-min call",
     graph: {
       title: "Crosstown line, New York. Illustrative timetable",
       train: "train {id} {dir}",
@@ -54,6 +49,14 @@ export const en = {
       aria: "A live train graph of New York's Crosstown line, with an illustrative timetable: each line is a train running between the 21 stations from Court Sq to Church Av. Moving the pointer reads the timetable.",
     },
   },
+  proof: {
+    label: "Three figures, each with its source",
+    items: [
+      { value: "1.8 µs", text: "99th-percentile time to match one command in the Java engine, on a shared 4 vCPU machine.", source: "Order Book", href: "#work" },
+      { value: "300+", text: "test scenarios delivered with a release of the radio gateway for New York's subway.", source: "Siemens Mobility", href: "#siemens" },
+      { value: "1,331", text: "hours of backtest across five AI forecasting models. The live, pre-registered test reports on 27 February 2027.", source: "VolArena", href: "#work" },
+    ],
+  },
   siemens: {
     since: "Since September 2025, apprenticeship until August 2027",
     title: "Siemens Mobility",
@@ -65,7 +68,7 @@ export const en = {
       { text: "Built the simulator, the CRG Message Generator: it plays the train and trackside equipment, with 200+ message types." },
       { text: "Set up the test platform with the team: Git, GitLab CI/CD, and the gateway virtualised with QEMU/KVM. I own the test bench." },
       { text: "Wrote a scenario library in business keywords (Robot Framework), so people who do not code write their own tests." },
-      { when: "Nov 2026", text: "Delivered for CRG release 4.2: 300+ scenarios, used by 9 people in Châtillon and Pune." },
+      { when: "Nov 2026", text: "Delivered for CRG release 4.2, used by 9 people in Châtillon and Pune." },
     ],
     caseCta: "How the test bench works",
     radio: {
@@ -109,7 +112,7 @@ export const en = {
         "The core of a trading venue in Java 21, built to be right first: orders over FIX 4.4 or REST, each one journaled before it is matched, and the exact state rebuilt after a crash.",
       facts: [
         "Checked by property-based tests, a reference model, a SIGKILL crash test and FIX session tests over a real socket, with coverage and mutation-score gates in CI.",
-        "Measured after it was right: about 2.2 million commands a second through matching alone (p99 1.8 µs) on a shared 4 vCPU machine; writing to disk, not matching, sets the limit. The archived C++ prototype ran at a 149 ns median per operation on a laptop.",
+        "Measured after it was right: about 2.2 million commands a second through matching alone, on a shared 4 vCPU machine; writing to disk, not matching, sets the limit. The archived C++ prototype ran at a 149 ns median per operation on a laptop.",
       ],
       demo: "A TypeScript port of the prototype's structure, running in this tab.",
       repo: "Order_Book on GitHub",
@@ -121,7 +124,7 @@ export const en = {
       plain:
         "Do new AI forecasting models really beat classic finance models on market volatility, once the test cannot be gamed? A live, pre-registered benchmark on Bitcoin, Ether and Solana.",
       facts: [
-        "So far, in a backtest on 1,331 hours after every model's release: one hour ahead, all five foundation models have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana, but only Chronos-2 on Ether. One week ahead, against a plain log-HAR, none does.",
+        "So far, in a backtest on hours after every model's release: one hour ahead, all five foundation models have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana, but only Chronos-2 on Ether. One week ahead, against a plain log-HAR, none does.",
         "A forecast counts only if two outside authorities timestamped it before its window opened. Live since 29 November 2026; first confirmatory look on 27 February 2027. Paper in draft.",
       ],
       summaryTitle: "One hour ahead, in backtest: models with a lower mean loss than the benchmark",
@@ -129,7 +132,23 @@ export const en = {
       leaderboard: "Live leaderboard",
       repo: "VolArena on GitHub",
     },
+    more: {
+      title: "More work",
+      items: [
+        { name: "Risk Monitoring Dashboard", text: "Portfolio risk for a three-asset basket: VaR and CVaR, drawdown, GARCH volatility, regime detection and stress tests.", href: "https://github.com/Ahmed-Berrada/Risk-Monitoring-Dashboard" },
+        { name: "hikaya", text: "Local-first dictation and meeting notes in English and French, a fork of Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
+        { name: "Market data pipeline", text: "Stock and crypto data into TimescaleDB, with Airflow and FastAPI. The code is public; the service is not hosted.", href: "https://github.com/Ahmed-Berrada/Market_data_pipeline" },
+      ],
+    },
     pricer: {
+      title: "Monte Carlo option pricer",
+      plain: "European option prices on CPU and GPU, each checked against the exact Black-Scholes price.",
+      facts: [
+        "The same 100 million-path simulation in pure Python, in vectorised NumPy and on a GPU with CuPy; the chart gives the timings. The GPU model was not recorded, so read the speed-up as indicative.",
+        "Every estimate comes with its standard error and its distance to the closed form: a fast pricer that is wrong shows at once.",
+      ],
+      note: "Read the note",
+      repo: "Pricer on GitHub",
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",
     },
     pricerChart: {
@@ -187,7 +206,10 @@ export const en = {
     feed: "RSS feed",
   },
   background: {
-    title: "Background",
+    title: "About",
+    intro: "Final-year engineering student at ESIEA, majoring in artificial intelligence, and apprentice software engineer at Siemens Mobility.",
+    certificationTitle: "Certification",
+    certification: "AWS Certified AI Practitioner (October 2026).",
     educationTitle: "Education",
     education:
       "ESIEA, engineering degree (Master's level), computer science, artificial intelligence major, 2022 to 2027. Coursework: mathematics (probability, statistics, optimisation), algorithms, software development, architecture.",
@@ -216,17 +238,16 @@ export const en = {
   },
   contact: {
     title: "Hiring for September 2027?",
-    lede: "I am looking for a permanent role from September 2027, in Paris or abroad with visa sponsorship: low-latency and trading systems, AI and ML infrastructure, critical software and test tooling, or technology consulting and product roles close to engineering. Available for interviews now, in French or English.",
+    lede: "I am looking for a permanent role from September 2027, in Paris or abroad with visa sponsorship: low-latency and trading systems first, then AI and ML infrastructure and critical software. Available for interviews now, in French or English.",
+    booking: "Book a 15-min call",
     copy: "Copy",
     copied: "Copied",
     linkedin: "LinkedIn",
     github: "GitHub",
-    cvEn: "CV (English)",
-    cvFr: "CV (français)",
+    cv: "CV (PDF)",
   },
   footer: {
     rights: "© {year} Ahmed Berrada",
-    status: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
     live: "The train graph, radio link, order book and pricer on this site run live in your browser.",
   },
   notFound: {
