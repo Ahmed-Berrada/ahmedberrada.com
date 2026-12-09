@@ -1,13 +1,14 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OrderFlow } from "@/src/lib/orderbook/flow";
+import { REPLAY_ORDERS, REPLAY_REFERENCE, REPLAY_SEED, hex32, replay, type Replay } from "@/src/lib/orderbook/replay";
 import type { Depth, Trade } from "@/src/lib/orderbook/engine";
 import { useOnScreen, usePrefersReducedMotion } from "@/src/lib/useInView";
 import type { Dict } from "@/src/content";
 import type { Lang } from "@/src/content/types";
 import { fill, fmtDec, fmtInt } from "@/src/lib/format";
 
-const SEED = 2027;
+const SEED = REPLAY_SEED;
 const LEVELS = 7;
 const OPS_PER_FRAME = 24;
 const RENDER_EVERY_MS = 140;
@@ -37,6 +38,8 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
   const seqRef = useRef(0);
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
+  // The proof of determinism: the same seeded run, from an empty book, digested and compared with the reference.
+  const [replayed, setReplayed] = useState<Replay | null>(null);
 
   const paused = userPaused ?? true;
   const running = !paused && onScreen && !reduced;
@@ -67,7 +70,7 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
   useEffect(() => {
     if (flowRef.current) return;
     flowRef.current = new OrderFlow(SEED);
-    advance(3_000);
+    advance(REPLAY_ORDERS);
     const id = requestAnimationFrame(publish);
     return () => cancelAnimationFrame(id);
   }, [advance, publish]);
@@ -171,8 +174,21 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
         <Stat label={t.tradeCount} value={snap ? fmtInt(snap.trades, lang) : "–"} />
         <Stat label={t.resting} value={snap ? fmtInt(snap.resting, lang) : "–"} />
       </div>
-      <div className="border-t border-line bg-sunken px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line bg-sunken px-4 py-3">
         <p className="font-mono text-xs text-muted">{fill(t.seed, { seed: SEED })}</p>
+        <button type="button" className="demo-button demo-button-quiet" onClick={() => setReplayed(replay())}>
+          {fill(t.replay, { n: fmtInt(REPLAY_ORDERS, lang) })}
+        </button>
+        {/* Announces the result of a replay, and nothing else: the trade flow itself is never read out. */}
+        <p role="status" className="basis-full font-mono text-xs text-ink-2 empty:hidden">
+          {replayed &&
+            fill(replayed.hash === REPLAY_REFERENCE ? t.replayed : t.replayDiffers, {
+              n: fmtInt(REPLAY_ORDERS, lang),
+              ms: fmtDec(replayed.ms, lang, 1),
+              hash: hex32(replayed.hash),
+              ref: hex32(REPLAY_REFERENCE),
+            })}
+        </p>
       </div>
 
       <style>{`

@@ -132,6 +132,9 @@ for (const [from, to, status] of [
   await book.click();
   await page.waitForTimeout(1500);
   check((await orders()) !== before, "order book demo advances when run");
+  await page.getByRole("button", { name: /^replay /i }).click();
+  const same = await page.getByText(/identical to the reference run/).waitFor({ timeout: 5000 }).then(() => true, () => false);
+  check(same, "order book replay ends on the reference state hash");
   await context.close();
 }
 
