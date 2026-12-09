@@ -204,7 +204,7 @@ export default function MonteCarloLab({ t, lang }: { t: Dict["work"]["mcUi"]; la
 function Cell({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="border-line px-4 py-2.5 odd:border-r @lg:not-last:border-r">
-      <p className="font-mono text-[10px] text-muted">{label}</p>
+      <p className="font-mono text-[12px] text-muted">{label}</p>
       <p className={`font-mono text-[13px] whitespace-nowrap tabular ${accent ? "text-ink" : ""}`}>{value}</p>
     </div>
   );

@@ -161,6 +161,7 @@ body::after {
   color: var(--ground);
   font-family: var(--font-martian), monospace;
   font-size: 12px;
+  white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease-out-quint), color var(--dur-fast) var(--ease-out-quint), border-color var(--dur-fast) var(--ease-out-quint), transform var(--dur-fast) var(--ease-out-quint);
 }
 .demo-button:hover { background: var(--ink-2); border-color: var(--ink-2); }
