@@ -41,8 +41,10 @@
   record the hardware of the first run; the reproductions are from an HP ProBook 450 G7 (i7-10510U, powersave governor, no pinning).
 - Siemens work is internal: only what the CV says. Illustrative frames are labelled as such. No real frames or code.
   On Crosstown, Hitachi Rail is the CBTC contractor (public); Siemens Mobility supplies the radio gateway (the CRG), the
-  onboard radio equipment and the ATS. Say only Siemens' part, never describe a partner's scope, and do not claim
-  "Siemens' first 5G project" unless the manager confirms it. The tool's 9 users are the validation team in
+  onboard radio equipment and the ATS. Say only Siemens' part, never describe a partner's scope. The home page presents
+  it as "a Siemens Mobility project in 5G technology, first deployed on New York's subway" (owner's decision,
+  10 Dec 2026). Never "Siemens' first 5G project": that claim is not publicly sourced. The acronym CRG stays out of the hero, the proof strip and the
+  Siemens section of the home page; it lives in the case study. The tool's 9 users are the validation team in
   Châtillon and the software team in Pune (5 developers, 4 trained non-developers): never "9 engineers".
   Say plainly what was his (the simulator, the test bench) and what was the team's; he does not write the safety code.
 - The C++ prototype pools its orders but is not allocation-free (id map, new levels, trade vectors): never claim
@@ -52,7 +54,9 @@
   pre-registered volatility-forecasting benchmark). VolArena's figures come from `src/content/bench/volarena-v1.json`, a
   copy of the repo's frozen `docs/findings.json` (commit in `volarena.ts`): always call them backtest, descriptive; never
   "beats" without "in backtest"; the confirmatory test is the live one (first look 2027-02-27). Third card: the Monte Carlo GPU pricer,
-  linking to its note (no case study); it always says the GPU model was not recorded and the speed-up is indicative.
+  linking to its note (no case study). Its figures come from `src/content/bench/pricer.ts`, a copy of the repo's
+  `results/gpu-rtx4050-laptop.json`: every timing names its card (RTX 4050 Laptop GPU, shared, float64) and its date.
+  A run on another card (for example a Tesla T4) goes on the site only once its result file is in the repository.
   "More work" lists Risk Monitoring Dashboard, hikaya and the market data pipeline (code public, service not hosted:
   say so; its old URLs still redirect (307) to `#work`): a name, a sentence, a repository link, no figures. Any other
   project gets a place only once it ships, after a GitHub audit; no placeholder.
@@ -97,7 +101,7 @@
 - `src/lib/crc.ts`: CRC-32/MPEG-2 (checked against `0x0376E6E7`); `src/lib/radioframe.ts`: the illustrative frame.
   `src/lib/seo.ts`: canonical host, hreflang, JSON-LD. `src/lib/format.ts`: cached number formatters, `fill`.
 - `src/content/bench/*.json`: measured benchmark runs (source of the results table and histogram), checked by
-  `bench.test.ts`; `src/content/bench/pricer.ts`: the GPU pricer's notebook timings.
+  `bench.test.ts`; `src/content/bench/pricer.ts`: the GPU pricer's recorded benchmark (machine named), checked by `pricer.test.ts`.
 - `components/figures/*`: figures referenced by id from case-study blocks (`Figure.tsx` maps ids).
 - Share images are generated per page (`opengraph-image.tsx` next to each route; `src/lib/og.tsx`).
 - `src/lib/feed.ts`: RSS feed of the notes, served at `/writing/feed.xml` in each language.

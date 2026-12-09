@@ -150,12 +150,12 @@ export const notesFr: Note[] = [
       { t: "h", text: "Les chiffres GPU" },
       {
         t: "p",
-        text: "Le pricer GPU du dépôt Monte-Carlo-Option-Pricing a commencé comme un notebook. Sa première exécution valorisait un call sur 100 millions de trajectoires : 295 s en Python pur, 7,4 s avec NumPy vectorisé et 0,46 s sur GPU avec CuPy. Soit 16 fois plus rapide que NumPy, la comparaison qui compte ; les 647 fois face à une boucle Python en disent plus sur la boucle que sur le GPU.",
+        text: "Le pricer du dépôt Monte-Carlo-Option-Pricing a commencé comme un notebook qui calculait le prix d'un call de quatre façons. Son script de benchmark enregistre maintenant la machine avec chaque mesure. Sur un NVIDIA GeForce RTX 4050 Laptop GPU avec un AMD Ryzen 7 7735HS, 100 millions de trajectoires en float64 prennent 29,6 ns par trajectoire avec NumPy sur un thread, 1,35 ns avec CuPy et 0,84 ns avec un noyau Numba CUDA : 22 et 35 fois plus rapide que NumPy. Une simple boucle Python, mesurée sur un million de trajectoires, prend 718 ns par trajectoire, ce qui en dit plus sur la boucle que sur le GPU.",
       },
       { t: "figure", id: "mc-speedup" },
       {
         t: "p",
-        text: "Le notebook n'a pas noté le modèle de GPU : considérez l'accélération comme indicative. Le dépôt est désormais un package testé, dont le script de benchmark note le CPU, le GPU et chaque temps, et dont la suite de tests compare chaque implémentation à Black-Scholes comme le décrit cette note. La démo de la page d'accueil utilise le même estimateur en TypeScript, et le test ci-dessus fait partie de la suite de tests de ce site.",
+        text: "Comment le lire. La carte est un GPU de portable partagé avec le bureau, en double précision, et NumPy tourne sur un seul thread : un code CPU optimisé et multi-thread comblerait une partie de l'écart. Et dans cette exécution, l'estimation du noyau Numba est tombée juste en dehors de son propre intervalle à 95 % (à 0,0029 du prix exact, pour une demi-largeur de 0,0026). Cela arrive une fois sur vingt par construction ; ce ne serait un bug que si cela se répétait d'une exécution à l'autre, et c'est exactement ce que vérifie le test ci-dessus. La suite de tests du dépôt vérifie ainsi chaque backend contre Black-Scholes, et la démo ci-dessus utilise le même estimateur en TypeScript.",
       },
     ],
   },

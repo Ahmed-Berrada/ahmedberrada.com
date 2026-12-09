@@ -150,12 +150,12 @@ export const notesEn: Note[] = [
       { t: "h", text: "The GPU numbers" },
       {
         t: "p",
-        text: "The GPU pricer in the Monte-Carlo-Option-Pricing repository started as a notebook. Its first run priced a call with 100 million paths: 295 s in pure Python, 7.4 s with vectorised NumPy and 0.46 s on a GPU with CuPy. That is 16 times faster than NumPy, which is the comparison that matters; the 647 times against a Python loop says more about the loop than about the GPU.",
+        text: "The pricer in the Monte-Carlo-Option-Pricing repository started as a notebook that priced one call four ways. Its benchmark script now records the machine with every timing. On an NVIDIA GeForce RTX 4050 Laptop GPU with an AMD Ryzen 7 7735HS, 100 million paths in float64 take 29.6 ns per path with NumPy on one thread, 1.35 ns with CuPy and 0.84 ns with a Numba CUDA kernel: 22 and 35 times faster than NumPy. A plain Python loop, timed on one million paths, takes 718 ns per path, which says more about the loop than about the GPU.",
       },
       { t: "figure", id: "mc-speedup" },
       {
         t: "p",
-        text: "The notebook did not record the GPU model, so treat the speedup as indicative. The repository is now a tested package whose benchmark script records the CPU, the GPU and every timing, and whose test suite checks every backend against Black-Scholes the way this note describes. The demo on the home page uses the same estimator in TypeScript, and the test above is part of this site's test suite.",
+        text: "How to read it. The card is a laptop GPU shared with the desktop, in double precision, and NumPy runs on one thread: a tuned multi-threaded CPU code would close part of the gap. And in this run the Numba kernel's estimate fell just outside its own 95% interval (0.0029 from the exact price, for a half-width of 0.0026). That happens one time in twenty by construction; it would mean a bug only if it happened run after run, which is exactly what the test above is for. The repository's test suite checks every backend against Black-Scholes that way, and the demo above uses the same estimator in TypeScript.",
       },
     ],
   },
