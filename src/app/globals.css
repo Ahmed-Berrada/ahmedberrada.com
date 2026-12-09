@@ -96,6 +96,23 @@
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, monospace;
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  /* One type scale. Body is 17px (set on body). Nothing below 13px except single-line data in instruments. */
+  --text-micro: 12px;
+  --text-micro--line-height: 1.35;
+  --text-label: 13px;
+  --text-label--line-height: 1.4;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-prose: 18px;
+  --text-prose--line-height: 1.6;
+  --text-lead: clamp(19px, 0.9rem + 0.5vw, 22px);
+  --text-lead--line-height: 1.4;
+  --text-kpi: 28px;
+  --text-kpi--line-height: 1;
+  --text-h3: clamp(26px, 3vw, 34px);
+  --text-h3--line-height: 1.1;
+  --text-h2: clamp(36px, 4.5vw, 56px);
+  --text-h2--line-height: 0.98;
   /* Three durations, one curve: colour and opacity; underlines, nav, buttons; things that enter. */
   --dur-fast: 120ms;
   --dur-base: 200ms;

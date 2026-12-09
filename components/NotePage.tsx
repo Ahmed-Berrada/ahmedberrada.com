@@ -34,7 +34,7 @@ export default function NotePage({ lang, slug }: { lang: Lang; slug: string }) {
       <article className="mx-auto max-w-7xl px-5 pt-32 pb-24 md:px-8">
         <div className="max-w-5xl">
           <p>
-            <Link href={localPath(lang, "/writing")} className="link link-tap text-sm">
+            <Link href={localPath(lang, "/writing")} className="link link-tap text-small">
               {t.writing.back}
             </Link>
           </p>
@@ -42,7 +42,7 @@ export default function NotePage({ lang, slug }: { lang: Lang; slug: string }) {
           <p className="mt-5 text-ink-2">
             {t.writing.published} {formatDate(n.date, lang)}, {n.minutes} {t.writing.minutes}
           </p>
-          <p className="mt-6 max-w-[40rem] text-xl leading-relaxed text-pretty">{n.summary}</p>
+          <p className="mt-6 max-w-[40rem] text-lead leading-relaxed text-pretty">{n.summary}</p>
           <div className="mt-6">
             <Blocks blocks={n.blocks} lang={lang} heading="h2" />
           </div>

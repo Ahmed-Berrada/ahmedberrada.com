@@ -106,7 +106,7 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
             {running && <span className="absolute inline-flex size-full animate-ping rounded-full bg-bid opacity-60" />}
             <span className={`relative inline-flex size-2 rounded-full ${running ? "bg-bid" : "bg-line-2"}`} />
           </span>
-          <p className="truncate font-mono text-xs text-ink-2">
+          <p className="truncate font-mono text-micro text-ink-2">
             <span className="font-medium text-ink">{running ? t.live : t.paused}</span>
             {/* The description only fits beside the status from the sm breakpoint. */}
             <span className="hidden sm:inline">
@@ -134,12 +134,12 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
       <div className="grid sm:grid-cols-[1.25fr_1fr]">
         {/* Ladder */}
         <div className="border-line sm:border-r">
-          <div className="grid grid-cols-[1fr_1fr] px-4 pt-3 pb-1.5 font-mono text-[12px] text-muted">
+          <div className="grid grid-cols-[1fr_1fr] px-4 pt-3 pb-1.5 font-mono text-micro text-muted">
             <span>{t.price}</span>
             <span className="text-right">{t.size}</span>
           </div>
           <Ladder label={t.asks} levels={asks} side="ask" maxQty={maxQty} pad={LEVELS} loading={!snap} lang={lang} />
-          <div className="flex items-center justify-between border-y border-line bg-sunken px-4 py-1.5 font-mono text-[12px] text-ink-2 tabular">
+          <div className="flex items-center justify-between border-y border-line bg-sunken px-4 py-1.5 font-mono text-micro text-ink-2 tabular">
             <span>
               {t.spread} {bestBid != null && bestAsk != null ? px(bestAsk - bestBid, lang) : "–"}
             </span>
@@ -150,13 +150,13 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
 
         {/* Trade tape: from sm up; on a phone the ladder and the counters tell the story in half the height. */}
         <div className="hidden sm:block">
-          <div className="grid grid-cols-[1fr_auto] px-4 pt-3 pb-1.5 font-mono text-[12px] text-muted">
+          <div className="grid grid-cols-[1fr_auto] px-4 pt-3 pb-1.5 font-mono text-micro text-muted">
             <span>{t.trades}</span>
             <span>{t.qty}</span>
           </div>
           <ul className="px-2">
             {(snap?.tape ?? []).map((row) => (
-              <li key={row.seq} className="tape-row grid grid-cols-[1fr_auto] rounded px-2 py-[3px] font-mono text-xs tabular">
+              <li key={row.seq} className="tape-row grid grid-cols-[1fr_auto] rounded px-2 py-[3px] font-mono text-micro tabular">
                 <span className={row.aggressor === "buy" ? "text-bid" : "text-ask"}>
                   <span aria-hidden>{row.aggressor === "buy" ? "▲" : "▼"}</span>
                   <span className="sr-only">{row.aggressor === "buy" ? t.buy : t.sell}</span> {px(row.price, lang)}
@@ -175,12 +175,12 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
         <Stat label={t.resting} value={snap ? fmtInt(snap.resting, lang) : "–"} />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line bg-sunken px-4 py-3">
-        <p className="font-mono text-xs text-muted">{fill(t.seed, { seed: SEED })}</p>
+        <p className="font-mono text-micro text-muted">{fill(t.seed, { seed: SEED })}</p>
         <button type="button" className="demo-button demo-button-quiet" onClick={() => setReplayed(replay())}>
           {fill(t.replay, { n: fmtInt(REPLAY_ORDERS, lang) })}
         </button>
         {/* Announces the result of a replay, and nothing else: the trade flow itself is never read out. */}
-        <p role="status" className="basis-full font-mono text-xs text-ink-2 empty:hidden">
+        <p role="status" className="basis-full font-mono text-micro text-ink-2 empty:hidden">
           {replayed &&
             fill(replayed.hash === REPLAY_REFERENCE ? t.replayed : t.replayDiffers, {
               n: fmtInt(REPLAY_ORDERS, lang),
@@ -218,7 +218,7 @@ function Ladder({ label, levels, side, maxQty, pad, loading, lang }: LadderProps
   return (
     <ul aria-label={label}>
       {rows.map((l, i) => (
-        <li key={l ? l.price : `empty-${i}`} className="relative grid h-[22px] grid-cols-[1fr_1fr] items-center px-4 font-mono text-xs tabular">
+        <li key={l ? l.price : `empty-${i}`} className="relative grid h-[22px] grid-cols-[1fr_1fr] items-center px-4 font-mono text-micro tabular">
           {l && (
             <span
               className={`absolute inset-y-[3px] right-0 transition-[width] duration-150 ${side === "bid" ? "bg-bid-soft" : "bg-ask-soft"}`}
@@ -245,8 +245,8 @@ function Ladder({ label, levels, side, maxQty, pad, loading, lang }: LadderProps
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="border-line px-4 py-2.5 not-last:border-r">
-      <p className="font-mono text-[12px] text-muted">{label}</p>
-      <p className="font-mono text-sm tabular">{value}</p>
+      <p className="font-mono text-micro text-muted">{label}</p>
+      <p className="font-mono text-small tabular">{value}</p>
     </div>
   );
 }

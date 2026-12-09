@@ -21,8 +21,8 @@ function value(key: keyof BenchRun, v: number, lang: Lang, t: T): string {
 function Cell({ s, k, lang, t }: { s: Summary; k: keyof BenchRun; lang: Lang; t: T }) {
   return (
     <td className="px-3 py-2.5 align-top">
-      <span className="font-mono text-[13px] tabular text-ink">{value(k, s.median, lang, t)}</span>
-      <span className="mt-0.5 block font-mono text-[12px] tabular text-muted">
+      <span className="font-mono text-label tabular text-ink">{value(k, s.median, lang, t)}</span>
+      <span className="mt-0.5 block font-mono text-micro tabular text-muted">
         {fill(t.range, { a: value(k, s.min, lang, t), b: value(k, s.max, lang, t) })}
       </span>
     </td>
@@ -38,7 +38,7 @@ export default function LobResults({ t, lang }: { t: T; lang: Lang }) {
   return (
     <figure className="my-10">
       <div className="scroll-x overflow-x-auto" tabIndex={0} role="region" aria-labelledby="lobresults-caption">
-        <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[640px] border-collapse text-left text-small">
           <thead>
             <tr className="border-b border-line-2 align-bottom">
               <th className="px-3 py-2.5 font-medium text-ink-2">{t.metric}</th>
@@ -55,7 +55,7 @@ export default function LobResults({ t, lang }: { t: T; lang: Lang }) {
                   <th scope="row" className="px-3 py-2.5 align-top font-medium">
                     {t[label] as string}
                   </th>
-                  <td className="px-3 py-2.5 align-top font-mono text-[13px] tabular">
+                  <td className="px-3 py-2.5 align-top font-mono text-label tabular">
                     {pub === undefined ? <span className="text-muted">{t.notPublished}</span> : value(key, pub, lang, t)}
                   </td>
                   <Cell s={a[key]} k={key} lang={lang} t={t} />
@@ -66,7 +66,7 @@ export default function LobResults({ t, lang }: { t: T; lang: Lang }) {
           </tbody>
         </table>
       </div>
-      <figcaption id="lobresults-caption" className="mt-3 max-w-[46rem] text-sm text-muted">
+      <figcaption id="lobresults-caption" className="mt-3 max-w-[46rem] text-small text-muted">
         {fill(t.machine, { model: m.model, cpu: m.cpu.replace(/\(R\)|\(TM\)/g, ""), os: m.os, compiler: m.compiler.replace(/\s*\(.*?\)/, ""), governor: m.governor, load })}
       </figcaption>
     </figure>

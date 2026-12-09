@@ -14,7 +14,7 @@ export default function PageEnd({ lang, next }: { lang: Lang; next: { title: str
   return (
     <div className="mt-24 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-16">
       <div>
-        <p className="text-sm text-muted">{next ? t.next : ""}</p>
+        <p className="text-small text-muted">{next ? t.next : ""}</p>
         {next ? (
           <Link href={localPath(lang, next.path)} className="link mt-2 inline-block font-display text-2xl leading-tight font-medium text-balance md:text-3xl">
             {next.title}
@@ -26,7 +26,7 @@ export default function PageEnd({ lang, next }: { lang: Lang; next: { title: str
         )}
       </div>
       <div>
-        <p className="text-sm text-muted">{t.hiring}</p>
+        <p className="text-small text-muted">{t.hiring}</p>
         <p className="mt-3 flex flex-wrap gap-x-7 gap-y-3">
           <a href={`mailto:${LINKS.email}`} className="link link-tap font-medium">
             {t.email}

@@ -16,7 +16,7 @@
   read (`src/lib/useActiveSection.ts`). Only two interactive pieces: the hero graph and the order-book demo (behind a
   button on phones); the VolArena figure and the pricer chart are static. Every number appears once per depth: a
   figure in the proof strip leaves its card (a card's figure may carry the numbers its facts summarise in words).
-  Length with three cards (owner's choice, 9 Dec 2026): about 5,950 px on desktop, about 10.5 phone screens; do not
+  Length with three cards (owner's choice, 9 Dec 2026): about 6,200 px on desktop, about 10.7 phone screens; do not
   let it grow.
 - Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, vitest. Deployed on Vercel.
 - Two languages: English at `/`, French under `/fr`. Route groups `(en)` and `(fr)/fr` each have their own root layout
@@ -77,6 +77,11 @@
   Martian Mono inside instruments.
 - The hero is the one bold moment: `TrainGraphCanvas` (New York's Crosstown line, 21 real station names in
   `src/content/crosstown.ts`, an illustrative timetable, labelled as such) and `ProximityText` on the name.
+- One type scale, in `@theme` of `globals.css`: `text-micro` (12px, single-line data in instruments only), `text-label`
+  (13), `text-small` (14), body (17, the default), `text-prose` (18, articles), `text-lead`, `text-kpi`, `text-h3`,
+  `text-h2`. No `text-xs`, `text-sm` or `text-[..px]` in components. One layout grid: sections that split use
+  `lg:grid-cols-12 lg:gap-x-6` (text on 5 columns, the instrument from column 7; Writing 4 + 7; About 4 / 5 / 3), never
+  a one-off `lg:grid-cols-[...]`. `src/lib/design-system.test.ts` enforces all three (type, grid, no hex colour).
 - Avoid template tells: no uppercase eyebrows, no 01/02 numbering unless the content is a sequence, no `A · B · C`
   meta strings, no arrow glyphs on links, no icon set, no fade-up on every section. Links use `.link`.
 - Demos start only when asked (order book, Monte Carlo). The Monte Carlo simulation runs in a Web Worker

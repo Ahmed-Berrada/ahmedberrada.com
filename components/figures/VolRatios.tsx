@@ -18,7 +18,7 @@ const pos = (v: number) => `${((Math.min(SCALE.hi, Math.max(SCALE.lo, v)) - SCAL
 
 function Legend({ t }: { t: T }) {
   return (
-    <p className="mt-2 mb-4 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-ink-2">
+    <p className="mt-2 mb-4 flex flex-wrap gap-x-6 gap-y-1.5 text-small text-ink-2">
       <span className="flex items-center gap-2">
         <span aria-hidden className="size-3 rounded-full border-2 border-ink bg-ink" />
         {t.lower}
@@ -51,7 +51,7 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
             </p>
             {hi === 0 && <Legend t={t} />}
             <div className={`scroll-x overflow-x-auto ${hi > 0 ? "mt-3" : ""}`} tabIndex={0} role="region" aria-labelledby={titleId}>
-              <table className="w-full min-w-[320px] table-fixed border-collapse text-left text-sm">
+              <table className="w-full min-w-[320px] table-fixed border-collapse text-left text-small">
                 <thead>
                   <tr className="border-b border-line-2">
                     <th scope="col" className="w-[28%] py-2 pr-2 font-medium text-ink-2">
@@ -75,7 +75,7 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
                         const below = r < 1;
                         return (
                           <td key={a} className="px-2 py-2.5 align-top">
-                            <span className={`block font-mono text-[14px] tabular ${below ? "font-semibold text-ink" : "text-ink-2"}`}>{ratioText(r, lang)}</span>
+                            <span className={`block font-mono text-small tabular ${below ? "font-semibold text-ink" : "text-ink-2"}`}>{ratioText(r, lang)}</span>
                             <span aria-hidden className="relative mt-1.5 block h-3">
                               <span className="absolute inset-x-0 top-1/2 h-px bg-line-2" />
                               <span
@@ -96,7 +96,7 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
           </div>
         );
       })}
-      <figcaption id={`${id}-caption`} className="mt-4 max-w-[46rem] text-sm text-muted">
+      <figcaption id={`${id}-caption`} className="mt-4 max-w-[46rem] text-small text-muted">
         {fill(t.note, { from: fmtDate(volarena.window.from, lang), to: fmtDate(volarena.window.to, lang) })}
       </figcaption>
     </figure>
@@ -107,8 +107,8 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
 export function VolSummary({ title, item, lang }: { title: string; item: string; lang: Lang }) {
   return (
     <div className="border-t border-line pt-5">
-      <p className="text-sm text-ink-2">{title}</p>
-      <ul className="mt-3 space-y-1.5 font-mono text-[14px] tabular">
+      <p className="text-small text-ink-2">{title}</p>
+      <ul className="mt-3 space-y-1.5 font-mono text-small tabular">
         {belowOne("1h").map((r) => (
           <li key={r.asset} className="flex items-center gap-3">
             <span aria-hidden className={`size-3 rounded-full border-2 border-ink ${r.k > 0 ? "bg-ink" : "bg-ground"}`} />

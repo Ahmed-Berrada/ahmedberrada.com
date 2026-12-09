@@ -146,7 +146,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
 
   return (
     <div ref={ref} className="overflow-hidden rounded-[6px] border border-line-2 bg-sheet">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 font-mono text-xs">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 font-mono text-micro">
         <span className="text-ink-2">
           {t.title}
           <span className="hidden sm:inline">{t.titleLong}</span>
@@ -209,7 +209,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
         {dot && <circle cx={dot.x} cy={dot.y} r="5" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.5" />}
       </svg>
       {steam && (
-        <pre aria-hidden className="sl-steam pointer-events-none absolute left-0 font-mono text-[12px] leading-[1.05] text-ink sm:text-[12px]">
+        <pre aria-hidden className="sl-steam pointer-events-none absolute left-0 font-mono text-micro leading-[1.05] text-ink sm:text-micro">
           {STEAM_LOCO}
         </pre>
       )}
@@ -219,7 +219,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
       <div className="border-t border-line px-4 pt-4 pb-3">
         <ByteStrip frame={frame} hover={h} shown={shown} verified={verified} labels={t.fields} onHover={setHover} />
 
-        <p className="mt-3 min-h-[52px] font-mono text-[12px] text-ink-2 sm:min-h-5">
+        <p className="mt-3 min-h-[52px] font-mono text-micro text-ink-2 sm:min-h-5">
           {h !== null && hoverField
             ? fill(t.hover, {
                 i: h,
@@ -235,7 +235,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
                 state: verified ? t.verified : t.pending,
               })}
         </p>
-        <label className="mt-3 flex items-center gap-3 font-mono text-[12px] text-ink-2">
+        <label className="mt-3 flex items-center gap-3 font-mono text-micro text-ink-2">
           <span className="shrink-0">{t.inputLabel}</span>
           <input
             type="text"
@@ -248,7 +248,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
             value={typed ? String.fromCharCode(...typed) : ""}
             onChange={(e) => onPayload(e.target.value)}
             placeholder={t.placeholder}
-            className="min-h-9 w-full max-w-[16rem] rounded-[3px] border border-line-2 bg-ground px-2 font-mono text-[13px] text-ink placeholder:text-muted focus:border-ink"
+            className="min-h-9 w-full max-w-[16rem] rounded-[3px] border border-line-2 bg-ground px-2 font-mono text-label text-ink placeholder:text-muted focus:border-ink"
           />
         </label>
         {/* Announce only frames the visitor wrote, not the automatic stream. */}
@@ -256,7 +256,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
           {frame.source === "you" ? fill(t.announce, { crc: `0x${hex(frame.crc, 8)}` }) : ""}
         </p>
       </div>
-      <p className="border-t border-line bg-sunken px-4 py-2 text-[13px] text-muted">
+      <p className="border-t border-line bg-sunken px-4 py-2 text-label text-muted">
         {frame.source === "you" ? t.typed : t.idle} {t.illustrative}
       </p>
     </div>
@@ -292,7 +292,7 @@ const ByteStrip = memo(function ByteStrip({ frame, hover, shown, verified, label
                 <span
                   key={i}
                   onMouseEnter={() => onHover(i)}
-                  className={`w-[22px] text-center font-mono text-[12px] leading-6 tabular transition-colors duration-150 ${
+                  className={`w-[22px] text-center font-mono text-micro leading-6 tabular transition-colors duration-150 ${
                     hover === i ? "bg-ink text-ground" : isCrc && verified ? "bg-accent text-on-accent" : isPayload ? "bg-sunken" : ""
                   } ${i < shown ? "opacity-100" : "opacity-0"}`}
                 >
@@ -301,7 +301,7 @@ const ByteStrip = memo(function ByteStrip({ frame, hover, shown, verified, label
               );
             })}
           </div>
-          <p className={`mt-0.5 font-mono text-[12px] ${hoverField === f ? "text-ink" : "text-muted"}`}>{labels[f.id]}</p>
+          <p className={`mt-0.5 font-mono text-micro ${hoverField === f ? "text-ink" : "text-muted"}`}>{labels[f.id]}</p>
         </div>
       ))}
     </div>

@@ -80,7 +80,7 @@ export default function LatencyHistogram({ t, lang }: { t: T; lang: Lang }) {
           </text>
         </svg>
       </div>
-      <figcaption className="mt-3 text-sm text-muted">{fill(t.caption, { n: r.runs.length })}</figcaption>
+      <figcaption className="mt-3 text-small text-muted">{fill(t.caption, { n: r.runs.length })}</figcaption>
     </figure>
   );
 }

@@ -34,7 +34,7 @@ export default function IdMapProbe({ t, lang }: { t: T; lang: Lang }) {
   return (
     <figure className="my-10">
       <div className="scroll-x overflow-x-auto" tabIndex={0} role="region" aria-labelledby="idmapprobe-caption">
-        <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[480px] border-collapse text-left text-small">
           <thead>
             <tr className="border-b border-line-2">
               <th className="px-3 py-2.5 font-medium text-ink-2">{t.metric}</th>
@@ -48,14 +48,14 @@ export default function IdMapProbe({ t, lang }: { t: T; lang: Lang }) {
                 <th scope="row" className="px-3 py-2.5 font-medium">
                   {r.label}
                 </th>
-                <td className="px-3 py-2.5 font-mono text-[13px] tabular">{r.a}</td>
-                <td className="px-3 py-2.5 font-mono text-[13px] tabular">{r.b}</td>
+                <td className="px-3 py-2.5 font-mono text-label tabular">{r.a}</td>
+                <td className="px-3 py-2.5 font-mono text-label tabular">{r.b}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <figcaption id="idmapprobe-caption" className="mt-3 max-w-[46rem] text-sm text-muted">{t.note}</figcaption>
+      <figcaption id="idmapprobe-caption" className="mt-3 max-w-[46rem] text-small text-muted">{t.note}</figcaption>
     </figure>
   );
 }

@@ -171,7 +171,7 @@ export default function MonteCarloLab({ t, lang }: { t: Dict["work"]["mcUi"]; la
   return (
     <div ref={wrapRef} className="overflow-hidden rounded-[6px] border border-line-2 bg-sheet">
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <p className="font-mono text-xs text-ink-2">{t.header}</p>
+        <p className="font-mono text-micro text-ink-2">{t.header}</p>
         {/* aria-disabled rather than disabled, so a keyboard user's focus stays on the button during the run. */}
         <button
           type="button"
@@ -204,8 +204,8 @@ export default function MonteCarloLab({ t, lang }: { t: Dict["work"]["mcUi"]; la
 function Cell({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="border-line px-4 py-2.5 odd:border-r @lg:not-last:border-r">
-      <p className="font-mono text-[12px] text-muted">{label}</p>
-      <p className={`font-mono text-[13px] whitespace-nowrap tabular ${accent ? "text-ink" : ""}`}>{value}</p>
+      <p className="font-mono text-micro text-muted">{label}</p>
+      <p className={`font-mono text-label whitespace-nowrap tabular ${accent ? "text-ink" : ""}`}>{value}</p>
     </div>
   );
 }

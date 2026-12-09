@@ -38,18 +38,18 @@ export default function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       <article className="mx-auto max-w-7xl px-5 pt-32 pb-24 md:px-8">
         <div className="max-w-5xl">
           <p>
-            <Link href={`${localPath(lang, "/")}#work`} className="link link-tap text-sm">
+            <Link href={`${localPath(lang, "/")}#work`} className="link link-tap text-small">
               {t.case.back}
             </Link>
           </p>
           <h1 className="mt-6 max-w-[48rem] font-display text-[clamp(36px,5vw,64px)] leading-[0.98] font-semibold tracking-[-0.02em] text-balance">{c.title}</h1>
-          <p className="mt-6 max-w-[40rem] text-xl leading-relaxed text-pretty">{c.plain}</p>
+          <p className="mt-6 max-w-[40rem] text-lead leading-relaxed text-pretty">{c.plain}</p>
 
-          <dl className="mt-10 grid gap-x-10 gap-y-3 border-y border-line py-6 text-[15px] sm:grid-cols-[8rem_1fr]">
+          <dl className="mt-10 grid gap-x-10 gap-y-3 border-y border-line py-6 text-small sm:grid-cols-[8rem_1fr]">
             <dt className="text-muted">{t.case.status}</dt>
             <dd className="text-ink-2">{c.status}</dd>
             <dt className="text-muted">{t.case.stack}</dt>
-            <dd className="font-mono text-[13px] text-ink-2">{c.stack}</dd>
+            <dd className="font-mono text-label text-ink-2">{c.stack}</dd>
             <dt className="text-muted">{t.case.updated}</dt>
             <dd className="text-ink-2">{formatDate(c.updated, lang)}</dd>
             {c.repos.length > 0 && (

@@ -27,7 +27,7 @@ export default function CopyEmail({ copy, copied }: { copy: string; copied: stri
       <button
         type="button"
         onClick={onClick}
-        className="grid min-h-9 rounded-[3px] border border-line-2 px-3 text-sm transition-colors hover:border-ink active:scale-[0.97]"
+        className="grid min-h-9 rounded-[3px] border border-line-2 px-3 text-small transition-colors hover:border-ink active:scale-[0.97]"
       >
         <span className={`col-start-1 row-start-1 self-center transition-opacity duration-150 ${done ? "opacity-0" : ""}`}>{copy}</span>
         <span aria-hidden className={`col-start-1 row-start-1 self-center transition-opacity duration-150 ${done ? "" : "opacity-0"}`}>
