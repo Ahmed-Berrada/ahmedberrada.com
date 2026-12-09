@@ -191,7 +191,7 @@ export const casesFr: CaseStudy[] = [
           },
           {
             t: "p",
-            text: "Pour noter la machine, le compilateur et chaque exécution dans un fichier JSON, utilisez [scripts/bench-lob-engine.sh](https://github.com/Ahmed-Berrada/MyFantasticWebsite/blob/main/scripts/bench-lob-engine.sh) du dépôt de ce site. Il travaille sur une copie et ne touche pas à lob-engine :",
+            text: "Pour noter la machine, le compilateur et chaque exécution dans un fichier JSON, utilisez [scripts/bench-lob-engine.sh](https://github.com/Ahmed-Berrada/ahmedberrada.com/blob/main/scripts/bench-lob-engine.sh) du dépôt de ce site. Il travaille sur une copie et ne touche pas à lob-engine :",
           },
           { t: "code", text: "RUNS=8 scripts/bench-lob-engine.sh              # tel qu'il est dans le dépôt\nMETHOD=50m RUNS=3 scripts/bench-lob-engine.sh   # l'ancienne version à 50 M" },
           { t: "p", text: "Les builds Release utilisent `-O3 -march=native` : les résultats dépendent du processeur." },
