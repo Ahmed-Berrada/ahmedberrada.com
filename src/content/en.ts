@@ -34,7 +34,7 @@ export const en = {
     name: "Ahmed Berrada",
     role: "Software & AI engineer. I build trading and market systems that have to be right first, then fast.",
     open: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
-    proof: "At Siemens Mobility I built, from scratch, the tool that tests the software of the company's first 5G project, first deployed on New York's subway. The teams in France and India use it today.",
+    proof: "At Siemens Mobility I built, from scratch, the tool that tests the software of a 5G project, first deployed on New York's subway. The teams in France and India use it today.",
     email: "Email me",
     cv: "CV (PDF)",
     booking: "Book a 15-min call",
@@ -56,7 +56,7 @@ export const en = {
     label: "Three figures, each with its source",
     items: [
       { value: "1.8 µs", text: "99th-percentile time to match one command in the Java engine, on a shared 4 vCPU machine.", source: "Order Book", href: "#work" },
-      { value: "300+", text: "test scenarios delivered for Siemens Mobility's first 5G project, first deployed on New York's subway.", source: "Siemens Mobility", href: "#siemens" },
+      { value: "300+", text: "test scenarios delivered for a Siemens Mobility 5G project, first deployed on New York's subway.", source: "Siemens Mobility", href: "#siemens" },
       { value: "1,331", text: "hours of backtest across five AI forecasting models. The live, pre-registered test reports on 27 February 2027.", source: "VolArena", href: "#work" },
     ],
   },
@@ -64,7 +64,7 @@ export const en = {
     since: "Since September 2025, apprenticeship until August 2027",
     title: "Siemens Mobility",
     subtitle: "Software engineer. Châtillon, France.",
-    lede: "Siemens Mobility's first 5G project, with a first deployment on New York's subway: the Crosstown line is moving to trains controlled by radio (CBTC). Siemens Mobility supplies the radio gateway between the trains and the track, safety-critical software that has to be proven right before a train runs on it. I build the tool that tests it.",
+    lede: "A Siemens Mobility project in 5G technology, with a first deployment on New York's subway: the Crosstown line is moving to trains controlled by radio (CBTC). Siemens Mobility supplies the radio gateway between the trains and the track, safety-critical software that has to be proven right before a train runs on it. I build the tool that tests it.",
     pathLabel: "What I built, in order",
     path: [
       { when: "Sep 2025", text: "Joined Siemens Mobility in Châtillon as an apprentice. There was no test bench and no tool to start from." },

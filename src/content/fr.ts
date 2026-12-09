@@ -32,7 +32,7 @@ export const fr: Dict = {
     name: "Ahmed Berrada",
     role: "Ingénieur logiciel & IA. Je construis des systèmes de trading et de marché qui doivent être justes d'abord, rapides ensuite.",
     open: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
-    proof: "Chez Siemens Mobility, j'ai construit de zéro l'outil qui teste le logiciel du premier projet 5G de l'entreprise, déployé d'abord sur le métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
+    proof: "Chez Siemens Mobility, j'ai construit de zéro l'outil qui teste le logiciel d'un projet en technologie 5G, déployé d'abord sur le métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
     email: "M'écrire",
     cv: "CV (PDF)",
     booking: "Réserver un appel de 15 min",
@@ -54,7 +54,7 @@ export const fr: Dict = {
     label: "Trois chiffres, chacun avec sa source",
     items: [
       { value: "1,8 µs", text: "99e centile du temps d'appariement d'une commande dans le moteur Java, sur une machine partagée à 4 vCPU.", source: "Order Book", href: "#work" },
-      { value: "300+", text: "scénarios de test livrés pour le premier projet 5G de Siemens Mobility, déployé d'abord sur le métro de New York.", source: "Siemens Mobility", href: "#siemens" },
+      { value: "300+", text: "scénarios de test livrés pour un projet 5G de Siemens Mobility, déployé d'abord sur le métro de New York.", source: "Siemens Mobility", href: "#siemens" },
       { value: "1 331", text: "heures de backtest sur cinq modèles de prévision IA. Le test en direct, pré-enregistré, rend son premier verdict le 27 février 2027.", source: "VolArena", href: "#work" },
     ],
   },
@@ -62,7 +62,7 @@ export const fr: Dict = {
     since: "Depuis septembre 2025, alternance jusqu'en août 2027",
     title: "Siemens Mobility",
     subtitle: "Ingénieur logiciel. Châtillon, France.",
-    lede: "Le premier projet 5G de Siemens Mobility, avec un premier déploiement sur le métro de New York : la ligne Crosstown passe à des trains pilotés par radio (CBTC). Siemens Mobility fournit la passerelle radio entre les trains et la voie, un logiciel de sécurité qu'il faut prouver juste avant qu'un train roule avec. Je construis l'outil qui le teste.",
+    lede: "Un projet Siemens Mobility en technologie 5G, avec un premier déploiement sur le métro de New York : la ligne Crosstown passe à des trains pilotés par radio (CBTC). Siemens Mobility fournit la passerelle radio entre les trains et la voie, un logiciel de sécurité qu'il faut prouver juste avant qu'un train roule avec. Je construis l'outil qui le teste.",
     pathLabel: "Ce que j'ai construit, dans l'ordre",
     path: [
       { when: "sept. 2025", text: "Arrivée chez Siemens Mobility à Châtillon en alternance. Il n'y avait ni banc de test ni outil sur lequel s'appuyer." },
