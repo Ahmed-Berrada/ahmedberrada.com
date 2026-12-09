@@ -28,6 +28,11 @@ interface Labels {
   aria: string;
   pause: string;
   play: string;
+  table: string;
+  tableCaption: string;
+  colTrain: string;
+  colTo: string;
+  colNow: string;
 }
 
 
@@ -48,6 +53,23 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
   // The reader can stop the timetable (WCAG 2.2.2): the graph keeps its last frame and still answers the pointer.
   const [paused, setPaused] = useState(false);
   const still = reduced || paused;
+  // The same timetable as a table, for readers who cannot use the pointer or the canvas: filled when it is opened.
+  const [rows, setRows] = useState<{ id: number; to: string; now: string }[]>([]);
+  const readTable = (open: boolean) => {
+    if (!open) return;
+    const t = state.current.now;
+    setRows(
+      graph.trains.flatMap((tr) => {
+        const st = graph.stateAt(tr, t);
+        if (!st) return [];
+        const now =
+          st.kind === "dwell"
+            ? fill(labels.dwell, { station: stations[st.station - 1] ?? st.station, s: Math.ceil(st.leavesIn) })
+            : fill(labels.run, { s: Math.ceil(st.arrivesIn), station: stations[st.nextStation - 1] ?? st.nextStation });
+        return [{ id: tr.id, to: tr.dir === 1 ? labels.down : labels.up, now }];
+      }),
+    );
+  };
   const [graph] = useState(() => new TrainGraph(41, stations.length));
   const namesRef = useRef(stations);
   useEffect(() => {
@@ -352,12 +374,38 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
   return (
     <div className="relative flex h-full w-full flex-col">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="font-mono text-[11px] text-muted">{labels.title}</p>
-        {!reduced && (
-          <button type="button" className="demo-button demo-button-quiet" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
-            {paused ? labels.play : labels.pause}
-          </button>
-        )}
+        <p className="font-mono text-[12px] text-muted">{labels.title}</p>
+        <div className="flex items-center gap-2">
+          <details className="relative" onToggle={(e) => readTable(e.currentTarget.open)}>
+            <summary className="demo-button demo-button-quiet flex cursor-pointer list-none items-center">{labels.table}</summary>
+            <div className="absolute top-full right-0 z-20 mt-2 max-h-72 w-[min(22rem,80vw)] overflow-auto rounded-[3px] border border-line-2 bg-sheet p-3">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="pb-2 text-left text-ink-2">{labels.tableCaption}</caption>
+                <thead>
+                  <tr className="border-b border-line-2 text-ink-2">
+                    <th scope="col" className="py-1 pr-3 font-medium">{labels.colTrain}</th>
+                    <th scope="col" className="py-1 pr-3 font-medium">{labels.colTo}</th>
+                    <th scope="col" className="py-1 font-medium">{labels.colNow}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.id} className="border-b border-line align-top">
+                      <th scope="row" className="py-1 pr-3 font-mono font-normal tabular">{r.id}</th>
+                      <td className="py-1 pr-3 whitespace-nowrap">{r.to}</td>
+                      <td className="py-1">{r.now}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+          {!reduced && (
+            <button type="button" className="demo-button demo-button-quiet" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+              {paused ? labels.play : labels.pause}
+            </button>
+          )}
+        </div>
       </div>
       <canvas ref={canvasRef} className="block min-h-0 w-full flex-1 touch-pan-y" role="img" aria-label={labels.aria} />
       {/* Below the graph on small screens, over its bottom edge where there is room. */}

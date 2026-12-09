@@ -209,7 +209,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
         {dot && <circle cx={dot.x} cy={dot.y} r="5" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.5" />}
       </svg>
       {steam && (
-        <pre aria-hidden className="sl-steam pointer-events-none absolute left-0 font-mono text-[9px] leading-[1.05] text-ink sm:text-[11px]">
+        <pre aria-hidden className="sl-steam pointer-events-none absolute left-0 font-mono text-[12px] leading-[1.05] text-ink sm:text-[12px]">
           {STEAM_LOCO}
         </pre>
       )}
@@ -219,7 +219,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
       <div className="border-t border-line px-4 pt-4 pb-3">
         <ByteStrip frame={frame} hover={h} shown={shown} verified={verified} labels={t.fields} onHover={setHover} />
 
-        <p className="mt-3 min-h-[52px] font-mono text-[11px] text-ink-2 sm:min-h-5">
+        <p className="mt-3 min-h-[52px] font-mono text-[12px] text-ink-2 sm:min-h-5">
           {h !== null && hoverField
             ? fill(t.hover, {
                 i: h,
@@ -292,7 +292,7 @@ const ByteStrip = memo(function ByteStrip({ frame, hover, shown, verified, label
                 <span
                   key={i}
                   onMouseEnter={() => onHover(i)}
-                  className={`w-[22px] text-center font-mono text-[11px] leading-6 tabular transition-colors duration-150 ${
+                  className={`w-[22px] text-center font-mono text-[12px] leading-6 tabular transition-colors duration-150 ${
                     hover === i ? "bg-ink text-ground" : isCrc && verified ? "bg-accent text-on-accent" : isPayload ? "bg-sunken" : ""
                   } ${i < shown ? "opacity-100" : "opacity-0"}`}
                 >
@@ -301,7 +301,7 @@ const ByteStrip = memo(function ByteStrip({ frame, hover, shown, verified, label
               );
             })}
           </div>
-          <p className={`mt-0.5 font-mono text-[10px] ${hoverField === f ? "text-ink" : "text-muted"}`}>{labels[f.id]}</p>
+          <p className={`mt-0.5 font-mono text-[12px] ${hoverField === f ? "text-ink" : "text-muted"}`}>{labels[f.id]}</p>
         </div>
       ))}
     </div>

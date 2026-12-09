@@ -134,12 +134,12 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
       <div className="grid sm:grid-cols-[1.25fr_1fr]">
         {/* Ladder */}
         <div className="border-line sm:border-r">
-          <div className="grid grid-cols-[1fr_1fr] px-4 pt-3 pb-1.5 font-mono text-[10px] text-muted">
+          <div className="grid grid-cols-[1fr_1fr] px-4 pt-3 pb-1.5 font-mono text-[12px] text-muted">
             <span>{t.price}</span>
             <span className="text-right">{t.size}</span>
           </div>
           <Ladder label={t.asks} levels={asks} side="ask" maxQty={maxQty} pad={LEVELS} loading={!snap} lang={lang} />
-          <div className="flex items-center justify-between border-y border-line bg-sunken px-4 py-1.5 font-mono text-[11px] text-ink-2 tabular">
+          <div className="flex items-center justify-between border-y border-line bg-sunken px-4 py-1.5 font-mono text-[12px] text-ink-2 tabular">
             <span>
               {t.spread} {bestBid != null && bestAsk != null ? px(bestAsk - bestBid, lang) : "–"}
             </span>
@@ -150,7 +150,7 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
 
         {/* Trade tape: from sm up; on a phone the ladder and the counters tell the story in half the height. */}
         <div className="hidden sm:block">
-          <div className="grid grid-cols-[1fr_auto] px-4 pt-3 pb-1.5 font-mono text-[10px] text-muted">
+          <div className="grid grid-cols-[1fr_auto] px-4 pt-3 pb-1.5 font-mono text-[12px] text-muted">
             <span>{t.trades}</span>
             <span>{t.qty}</span>
           </div>
@@ -245,7 +245,7 @@ function Ladder({ label, levels, side, maxQty, pad, loading, lang }: LadderProps
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="border-line px-4 py-2.5 not-last:border-r">
-      <p className="font-mono text-[10px] text-muted">{label}</p>
+      <p className="font-mono text-[12px] text-muted">{label}</p>
       <p className="font-mono text-sm tabular">{value}</p>
     </div>
   );

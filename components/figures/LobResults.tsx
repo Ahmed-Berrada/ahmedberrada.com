@@ -22,7 +22,7 @@ function Cell({ s, k, lang, t }: { s: Summary; k: keyof BenchRun; lang: Lang; t:
   return (
     <td className="px-3 py-2.5 align-top">
       <span className="font-mono text-[13px] tabular text-ink">{value(k, s.median, lang, t)}</span>
-      <span className="mt-0.5 block font-mono text-[11px] tabular text-muted">
+      <span className="mt-0.5 block font-mono text-[12px] tabular text-muted">
         {fill(t.range, { a: value(k, s.min, lang, t), b: value(k, s.max, lang, t) })}
       </span>
     </td>
