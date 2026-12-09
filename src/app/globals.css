@@ -1,25 +1,78 @@
 @import "tailwindcss";
 
 /*
- * Whiteprint + safety yellow.
- * Cool drawing-office greys, true ink, and one hazard-yellow used only as a fill
- * (cursor bands, highlights, the thing that is happening right now).
- * Green / red appear only inside market-data instruments.
+ * Whiteprint + safety yellow, in a light and a dark theme.
+ * Cool drawing-office greys, true ink, and one hazard yellow that means "here and now" only: the availability
+ * mark, the section being read, the next stop, the train under the pointer. Always a fill beside ink; for a stroke
+ * or text use --accent-ink. Green / red appear only inside market-data instruments, never as the only cue.
+ * Contrast (WCAG): text >= 4.5:1 on ground and sheet; --ui >= 3:1 for strokes that carry information;
+ * --line and --line-2 are decorative. Checked by src/lib/contrast.test.ts.
  */
 :root {
+  color-scheme: light;
   --ground: #eceef0;
-  --sheet: #f7f8f9;
+  --sheet: #ffffff;
   --sunken: #e2e5e9;
   --ink: #121417;
   --ink-2: #3b4048;
-  --muted: #5d636d;
-  --line: #d3d7dd;
+  --muted: #565c66;
+  --line: #c9ced6;
   --line-2: #b9bfc8;
+  --ui: #7a828e;
   --accent: #ffc400;
-  --bid: #17703f;
-  --bid-soft: #17703f1f;
-  --ask: #b33526;
-  --ask-soft: #b335261a;
+  --accent-ink: #7a5900;
+  --on-accent: #121417;
+  --bid: #0b5a2e;
+  --bid-soft: #cfe5d8;
+  --ask: #c8352a;
+  --ask-soft: #f6d5d2;
+  --shade: #12141729;
+  --grain: 0.35;
+}
+/* Dark: the system's choice unless the reader picked light; or the reader's own choice. Keep the two blocks equal. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #121417;
+    --sheet: #1b1e23;
+    --sunken: #23272e;
+    --ink: #eceef0;
+    --ink-2: #c3c8d0;
+    --muted: #a3aab5;
+    --line: #2e333b;
+    --line-2: #454b55;
+    --ui: #7a828e;
+    --accent: #ffc400;
+    --accent-ink: #ffc400;
+    --on-accent: #121417;
+    --bid: #2fa868;
+    --bid-soft: #17402b;
+    --ask: #ff9a90;
+    --ask-soft: #4a2320;
+    --shade: #00000066;
+    --grain: 0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121417;
+  --sheet: #1b1e23;
+  --sunken: #23272e;
+  --ink: #eceef0;
+  --ink-2: #c3c8d0;
+  --muted: #a3aab5;
+  --line: #2e333b;
+  --line-2: #454b55;
+  --ui: #7a828e;
+  --accent: #ffc400;
+  --accent-ink: #ffc400;
+  --on-accent: #121417;
+  --bid: #2fa868;
+  --bid-soft: #17402b;
+  --ask: #ff9a90;
+  --ask-soft: #4a2320;
+  --shade: #00000066;
+  --grain: 0;
 }
 
 @theme inline {
@@ -31,7 +84,10 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
+  --color-ui: var(--ui);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
   --color-bid: var(--bid);
   --color-bid-soft: var(--bid-soft);
   --color-ask: var(--ask);
@@ -40,6 +96,10 @@
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, monospace;
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Three durations, one curve: colour and opacity; underlines, nav, buttons; things that enter. */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-enter: 280ms;
 }
 
 html {
@@ -55,32 +115,31 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--accent); color: var(--ink); }
+::selection { background: var(--accent); color: var(--on-accent); }
 
-/* Paper grain: breaks the flat digital surface. */
+/* Paper grain: breaks the flat digital surface. Off in the dark theme, where multiply shows nothing. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.35;
+  opacity: var(--grain);
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .tabular { font-variant-numeric: tabular-nums; }
 
-/* Links read as links: ink underline that thickens into a yellow band on hover. */
+/* Links read as links: a grey underline that turns to ink on hover. No yellow: yellow is not a hover colour. */
 .link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  text-decoration-color: var(--line-2);
-  transition: text-decoration-color 160ms ease, background-size 220ms var(--ease-out-quint);
-  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 0;
+  text-decoration-color: var(--ui);
+  transition: text-decoration-color var(--dur-base) var(--ease-out-quint);
 }
-.link:hover { text-decoration-color: var(--ink); background-size: 100% 40%; }
+.link:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 /* Horizontal scrollers: a soft shadow appears on the side that has more content, and disappears at the end
    (Lea Verou's scrolling shadows; the covers scroll with the content, the shadows stay put). */
 .scroll-x {
@@ -88,8 +147,8 @@ body::after {
   background:
     linear-gradient(to right, var(--scroll-bg) 30%, transparent) left / 40px 100% no-repeat local,
     linear-gradient(to left, var(--scroll-bg) 30%, transparent) right / 40px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, #12141729, transparent) left / 14px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, #12141729, transparent) right / 14px 100% no-repeat scroll;
+    radial-gradient(farthest-side at 0 50%, var(--shade), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / 14px 100% no-repeat scroll;
   background-color: var(--scroll-bg);
 }
 /* The one control each live demo depends on: filled while it invites a press, quiet while the demo runs. */
@@ -102,20 +161,19 @@ body::after {
   color: var(--ground);
   font-family: var(--font-martian), monospace;
   font-size: 12px;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 100ms ease;
+  transition: background-color var(--dur-fast) var(--ease-out-quint), color var(--dur-fast) var(--ease-out-quint), border-color var(--dur-fast) var(--ease-out-quint), transform var(--dur-fast) var(--ease-out-quint);
 }
 .demo-button:hover { background: var(--ink-2); border-color: var(--ink-2); }
 .demo-button-quiet:hover { background: var(--sunken); color: var(--ink); border-color: var(--ink); }
 .demo-button:active { transform: scale(0.97); }
-.demo-button-quiet { background: transparent; color: var(--ink-2); border-color: var(--line-2); }
+.demo-button-quiet { background: transparent; color: var(--ink-2); border-color: var(--ui); }
 @media (pointer: coarse) { .demo-button { min-height: 2.75rem; } }
 /* Standalone links: a 24px-high hit area without moving anything (WCAG 2.5.8). Links inside sentences stay inline. */
 .link-tap { display: inline-block; padding-block: 4px; margin-block: -4px; }
 
 :focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--accent);
+  outline-offset: 2px;
   border-radius: 2px;
 }
 
