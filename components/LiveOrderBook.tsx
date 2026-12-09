@@ -95,7 +95,7 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
   const bestAsk = snap?.depth.asks[0]?.price;
 
   return (
-    <div ref={panelRef} className="overflow-hidden rounded-[6px] border border-line-2 bg-sheet shadow-[0_24px_50px_-30px_#1b2a4a55]">
+    <div ref={panelRef} className="overflow-hidden rounded-[6px] border border-line-2 bg-sheet">
       {/* Title bar */}
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -176,7 +176,7 @@ export default function LiveOrderBook({ t, lang }: { t: Dict["work"]["orderBookU
       </div>
 
       <style>{`
-        .tape-row { animation: tapeIn .45s ease-out; }
+        .tape-row { animation: tapeIn .2s ease-out; }
         @keyframes tapeIn { from { background: var(--sunken); } to { background: transparent; } }
       `}</style>
     </div>
@@ -210,8 +210,16 @@ function Ladder({ label, levels, side, maxQty, pad, loading, lang }: LadderProps
               aria-hidden
             />
           )}
-          <span className={`relative ${side === "bid" ? "text-bid" : "text-ask"}`}>{l ? px(l.price, lang) : loading ? "·" : ""}</span>
-          <span className="relative text-right text-ink-2">{l ? l.qty : ""}</span>
+          {/* Side by letter and position, then by colour: price and size stay in ink over the depth bar. */}
+          <span className="relative text-ink">
+            {l && (
+              <span aria-hidden className={`mr-2 font-medium ${side === "bid" ? "text-bid" : "text-ask"}`}>
+                {side === "bid" ? "B" : "A"}
+              </span>
+            )}
+            {l ? px(l.price, lang) : loading ? "·" : ""}
+          </span>
+          <span className="relative text-right text-ink">{l ? l.qty : ""}</span>
         </li>
       ))}
     </ul>

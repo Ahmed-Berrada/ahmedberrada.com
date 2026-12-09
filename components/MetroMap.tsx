@@ -22,7 +22,7 @@ export default function MetroMap({ stops, lines, label }: { stops: Stop[]; lines
           {lines.school}
         </span>
         <span className="flex items-center gap-2">
-          <span aria-hidden className="h-1 w-6 rounded bg-accent" />
+          <span aria-hidden className="h-1 w-6 rounded bg-ui" />
           {lines.work}
         </span>
       </p>
@@ -48,7 +48,7 @@ export default function MetroMap({ stops, lines, label }: { stops: Stop[]; lines
                 {/* Siemens track, from its first stop to the end, where it turns to meet the ESIEA line */}
                 {onWork(i) && (
                   <span
-                    className={`absolute left-[34px] w-1 bg-accent lg:top-[50px] lg:h-1 ${
+                    className={`absolute left-[34px] w-1 bg-ui lg:top-[50px] lg:h-1 ${
                       i === firstWork
                         ? "top-3 -bottom-5 lg:bottom-auto lg:left-1/2 lg:w-1/2"
                         : i === last
@@ -59,10 +59,10 @@ export default function MetroMap({ stops, lines, label }: { stops: Stop[]; lines
                 )}
                 {i === last && (
                   // the junction: the Siemens line joins the ESIEA line at the next stop
-                  <span className="absolute top-[10px] left-[12px] h-1 w-[24px] bg-accent lg:top-[20px] lg:left-[calc(50%-2px)] lg:h-[34px] lg:w-1" />
+                  <span className="absolute top-[10px] left-[12px] h-1 w-[24px] bg-ui lg:top-[20px] lg:left-[calc(50%-2px)] lg:h-[34px] lg:w-1" />
                 )}
                 <span
-                  className={`absolute block rounded-full border-[3px] border-ink ${end ? "top-0.5 left-0 size-6 bg-accent lg:top-[8px] lg:left-[calc(50%-12px)]" : work ? "top-0.5 left-[26px] size-5 bg-accent lg:top-[42px] lg:left-[calc(50%-10px)]" : "top-0.5 left-[2px] size-5 bg-ground lg:top-[10px] lg:left-[calc(50%-10px)]"}`}
+                  className={`absolute block rounded-full border-[3px] border-ink ${end ? "top-0.5 left-0 size-6 bg-accent lg:top-[8px] lg:left-[calc(50%-12px)]" : work ? "top-0.5 left-[26px] size-5 bg-ink lg:top-[42px] lg:left-[calc(50%-10px)]" : "top-0.5 left-[2px] size-5 bg-ground lg:top-[10px] lg:left-[calc(50%-10px)]"}`}
                 />
               </span>
 

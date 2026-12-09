@@ -26,6 +26,7 @@ export const fr: Dict = {
     switchShort: "EN",
     switchLabel: "Read in English",
     switchLang: "en",
+    theme: "Thème sombre",
   },
   hero: {
     name: "Ahmed Berrada",

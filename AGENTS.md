@@ -60,8 +60,17 @@
   inside `SiteShell`.
 
 ## Design direction (keep it)
-- Whiteprint greys + true ink + one safety yellow (`--accent`) as a fill only. `--bid` / `--ask` only inside market-data
-  instruments. Type: Bricolage Grotesque (display), Instrument Sans (body), Martian Mono inside instruments.
+- Whiteprint greys + true ink + one safety yellow, in a light and a dark theme (tokens in `src/app/globals.css`;
+  `src/lib/contrast.test.ts` holds the contrast floors for both). Yellow means "here and now" only: the availability
+  mark, the section being read in the nav, the current step and the next stop, the train under the pointer, a
+  message in flight in the diagrams. Always a fill beside ink; `--accent-ink` for a stroke or text; never a hover
+  colour. `--ui` is the grey for strokes that carry information (button borders, the Siemens line of the metro map);
+  `--line` / `--line-2` are decorative. `--bid` / `--ask` only inside market-data instruments, with the letters B / A
+  and prices in ink over the depth bars: never colour alone. Instruments sit on `--sheet` with a 1px border, no shadow.
+  No hard-coded hex in components: canvases read the CSS variables and redraw on `themechange`. The theme follows the
+  system unless the reader uses the nav toggle (`components/ThemeToggle.tsx`, remembered; applied before paint by the
+  script in `RootShell`). Share images stay light. Type: Bricolage Grotesque (display), Instrument Sans (body),
+  Martian Mono inside instruments.
 - The hero is the one bold moment: `TrainGraphCanvas` (New York's Crosstown line, 21 real station names in
   `src/content/crosstown.ts`, an illustrative timetable, labelled as such) and `ProximityText` on the name.
 - Avoid template tells: no uppercase eyebrows, no 01/02 numbering unless the content is a sequence, no `A · B · C`

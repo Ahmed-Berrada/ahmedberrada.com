@@ -53,6 +53,11 @@ for (const width of [390, 1440]) {
       await page.evaluate(axeSource);
       const { violations } = await page.evaluate(() => window.axe.run());
       problems.push(...violations.map((v) => `axe ${v.id} (${v.impact}): ${v.nodes[0]?.target.join(" ")}`));
+      // the same page in the dark theme: contrast is the part that can differ
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.waitForTimeout(250);
+      const dark = await page.evaluate(() => window.axe.run({ runOnly: ["color-contrast"] }));
+      problems.push(...dark.violations.map((v) => `axe dark ${v.id} (${v.impact}): ${v.nodes[0]?.target.join(" ")}`));
     }
 
     console.log(`${problems.length ? "FAIL" : "ok  "} ${width} ${path}`);

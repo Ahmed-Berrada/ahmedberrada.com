@@ -145,7 +145,7 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
   const verified = shown >= frame.bytes.length;
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-[6px] border border-line-2 bg-sheet shadow-[0_24px_50px_-30px_#1b2a4a55]">
+    <div ref={ref} className="overflow-hidden rounded-[6px] border border-line-2 bg-sheet">
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 font-mono text-xs">
         <span className="text-ink-2">
           {t.title}
@@ -200,8 +200,8 @@ export default function RadioLink({ t }: { t: Dict["siemens"]["radio"] }) {
         {/* CRG: the real software under test */}
         <rect x={CRG.x} y={CRG.y} width={CRG.w} height={CRG.h} rx="5" fill="var(--ink)" />
         <text className="rl-title" x={CRG.x + 12} y={CRG.y + 18} fontSize="13" fontWeight="600" fontFamily="var(--font-instrument)" fill="var(--ground)">CRG</text>
-        <text className="rl-sub" x={CRG.x + 12} y={CRG.y + 33} fontSize="10" fontFamily="var(--font-martian)" fill="#d9dde3">{t.labels.crg}</text>
-        <text className="rl-sub" x={CRG.x + 12} y={CRG.y + 46} fontSize="10" fontFamily="var(--font-martian)" fill="#b9bec8">{t.crgSub}</text>
+        <text className="rl-sub" x={CRG.x + 12} y={CRG.y + 33} fontSize="10" fontFamily="var(--font-martian)" fill="var(--ground)" opacity="0.9">{t.labels.crg}</text>
+        <text className="rl-sub" x={CRG.x + 12} y={CRG.y + 46} fontSize="10" fontFamily="var(--font-martian)" fill="var(--ground)" opacity="0.7">{t.crgSub}</text>
         {verified && (
           <circle cx={CRG.x + CRG.w - 14} cy={CRG.y + 14} r="4" fill="var(--accent)" />
         )}
@@ -293,7 +293,7 @@ const ByteStrip = memo(function ByteStrip({ frame, hover, shown, verified, label
                   key={i}
                   onMouseEnter={() => onHover(i)}
                   className={`w-[22px] text-center font-mono text-[11px] leading-6 tabular transition-colors duration-150 ${
-                    hover === i ? "bg-ink text-ground" : isCrc && verified ? "bg-accent text-ink" : isPayload ? "bg-sunken" : ""
+                    hover === i ? "bg-ink text-ground" : isCrc && verified ? "bg-accent text-on-accent" : isPayload ? "bg-sunken" : ""
                   } ${i < shown ? "opacity-100" : "opacity-0"}`}
                 >
                   {hex(b)}

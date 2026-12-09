@@ -31,7 +31,7 @@ export default function SpeedupChart({ t, lang }: { t: Dict["work"]["pricerChart
             </div>
             <div className="h-2.5 rounded-sm bg-sunken">
               <div
-                className={`h-full rounded-sm transition-[width] duration-1000 ease-out ${r.highlight ? "bg-accent" : "bg-line-2"}`}
+                className={`h-full rounded-sm transition-[width] duration-1000 ease-out ${r.highlight ? "bg-ink" : "bg-ui"}`}
                 style={{ width: seen ? `${Math.max(0.6, (r.seconds / base) * 100)}%` : "0%", transitionDelay: `${i * 150}ms` }}
               />
             </div>

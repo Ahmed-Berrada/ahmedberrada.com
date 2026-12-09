@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import { useActiveSection } from "@/src/lib/useActiveSection";
 import { useScrolledPast } from "@/src/lib/useInView";
 import { LINKS, localPath } from "@/src/lib/seo";
@@ -97,9 +98,10 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-ink-2 transition-colors hover:text-ink">
             {t.github}
           </a>
-          <a href={altPath} hrefLang={t.switchLang} lang={t.switchLang} title={t.switchLabel} className="rounded-[3px] border border-line-2 px-2 py-1 font-mono text-xs transition-colors hover:border-ink">
+          <a href={altPath} hrefLang={t.switchLang} lang={t.switchLang} title={t.switchLabel} className="rounded-[3px] border border-ui px-2 py-1 font-mono text-xs transition-colors hover:border-ink">
             {t.switchShort}
           </a>
+          <ThemeToggle label={t.theme} />
           {cvHref && (
             <a href={cvHref} download className="rounded-[3px] bg-ink px-3.5 py-1.5 text-ground transition-colors hover:bg-ink-2 active:translate-y-px">
               {t.cv}
@@ -107,9 +109,12 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
           )}
         </div>
 
-        <button ref={toggle} type="button" className="-mr-2 min-h-11 px-2 py-2 lg:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
-          {open ? t.close : t.menu}
-        </button>
+        <div className="flex items-center gap-3 lg:hidden">
+          <ThemeToggle label={t.theme} className="size-9" />
+          <button ref={toggle} type="button" className="-mr-2 min-h-11 px-2 py-2" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
+            {open ? t.close : t.menu}
+          </button>
+        </div>
       </div>
 
       {open && (

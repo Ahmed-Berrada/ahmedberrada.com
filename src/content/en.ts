@@ -28,6 +28,7 @@ export const en = {
     switchShort: "FR",
     switchLabel: "Lire en français",
     switchLang: "fr",
+    theme: "Dark theme",
   },
   hero: {
     name: "Ahmed Berrada",

@@ -39,7 +39,7 @@ export default function Hero({ t, cvHref }: Props) {
               {t.email}
             </a>
             {cvHref && (
-              <a href={cvHref} download className="rounded-[3px] border border-line-2 px-4 py-3 font-medium sm:px-5 transition-colors duration-200 hover:border-ink active:scale-[0.98]">
+              <a href={cvHref} download className="rounded-[3px] border border-ui px-4 py-3 font-medium sm:px-5 transition-colors duration-200 hover:border-ink active:scale-[0.98]">
                 {t.cv}
               </a>
             )}
