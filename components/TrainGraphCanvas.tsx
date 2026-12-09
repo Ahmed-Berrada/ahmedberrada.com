@@ -63,7 +63,8 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
     let last = performance.now();
     let width = 0;
     let height = 0;
-    let colors = { ink: "#121417", ink2: "#3b4048", muted: "#5d636d", line: "#d3d7dd", accent: "#ffc400", ground: "#eceef0" };
+    // Read from the CSS variables in resize(), and again whenever the theme changes.
+    let colors = { ink: "", ink2: "", muted: "", line: "", accent: "", ground: "" };
     let monoFont = "monospace";
 
     const resize = () => {
@@ -284,6 +285,10 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
     };
 
     const ro = new ResizeObserver(resize);
+    // the palette comes from CSS variables: read it again when the theme changes
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    scheme.addEventListener("change", resize);
+    window.addEventListener("themechange", resize);
     ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
@@ -323,6 +328,8 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       cancelAnimationFrame(raf);
       window.clearTimeout(release);
       ro.disconnect();
+      scheme.removeEventListener("change", resize);
+      window.removeEventListener("themechange", resize);
       io.disconnect();
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerdown", move);

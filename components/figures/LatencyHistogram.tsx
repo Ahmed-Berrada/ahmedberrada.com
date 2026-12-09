@@ -66,7 +66,7 @@ export default function LatencyHistogram({ t, lang }: { t: T; lang: Lang }) {
           {marks.map((m, i) => (
             <g key={m.label}>
               <line x1={x(m.v)} x2={x(m.v)} y1={M.t + 6 + i * 16} y2={M.t + PH} stroke="var(--ink)" strokeWidth={1.4} />
-              <rect x={x(m.v) - 2} y={M.t + 6 + i * 16 - 2} width={4} height={4} fill="var(--accent)" stroke="var(--ink)" strokeWidth={1} />
+              <rect x={x(m.v) - 2} y={M.t + 6 + i * 16 - 2} width={4} height={4} fill="var(--ink)" />
               <text x={x(m.v) + 7} y={M.t + 10 + i * 16} fontSize={11} fill="var(--ink)" fontFamily="var(--font-martian)" stroke="var(--ground)" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">
                 {m.label} {fmtNs(m.v, lang)}
               </text>

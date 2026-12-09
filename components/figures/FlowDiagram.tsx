@@ -55,7 +55,7 @@ export default function FlowDiagram({ uid, aria, width, height, nodes, edges, do
           <li key={s.title}>
             <div className={`rounded-[6px] border px-4 py-3 ${s.core ? "border-ink bg-ink text-ground" : "border-line-2 bg-sheet"}`}>
               <p className="font-medium">{s.title}</p>
-              {s.sub && <p className={`font-mono text-xs ${s.core ? "text-[#b9bec8]" : "text-muted"}`}>{s.sub}</p>}
+              {s.sub && <p className={`font-mono text-xs ${s.core ? "text-ground/75" : "text-muted"}`}>{s.sub}</p>}
             </div>
             {i < steps.length - 1 && <div className="mx-auto h-4 w-px bg-line-2" aria-hidden />}
           </li>
@@ -101,7 +101,7 @@ export default function FlowDiagram({ uid, aria, width, height, nodes, edges, do
                 </text>
               ))}
               {subLines.map((l, i) => (
-                <text key={i} x={n.x + 12} y={n.y + subStart + i * 13} fontSize={SUB} fill={n.core ? "#b9bec8" : "var(--muted)"} fontFamily="var(--font-martian)">
+                <text key={i} x={n.x + 12} y={n.y + subStart + i * 13} fontSize={SUB} fill={n.core ? "var(--ground)" : "var(--muted)"} opacity={n.core ? 0.75 : 1} fontFamily="var(--font-martian)">
                   {l}
                 </text>
               ))}

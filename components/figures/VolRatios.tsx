@@ -20,7 +20,7 @@ function Legend({ t }: { t: T }) {
   return (
     <p className="mt-2 mb-4 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-ink-2">
       <span className="flex items-center gap-2">
-        <span aria-hidden className="size-3 rounded-full border-2 border-ink bg-accent" />
+        <span aria-hidden className="size-3 rounded-full border-2 border-ink bg-ink" />
         {t.lower}
       </span>
       <span className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
                             <span aria-hidden className="relative mt-1.5 block h-3">
                               <span className="absolute inset-x-0 top-1/2 h-px bg-line-2" />
                               <span
-                                className={`absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink sm:size-3 ${below ? "bg-accent" : "bg-ground"}`}
+                                className={`absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink sm:size-3 ${below ? "bg-ink" : "bg-ground"}`}
                                 style={{ left: pos(r) }}
                               />
                               {/* the benchmark, drawn over the dots so a ratio near 1 never hides it */}
@@ -111,7 +111,7 @@ export function VolSummary({ title, item, lang }: { title: string; item: string;
       <ul className="mt-3 space-y-1.5 font-mono text-[14px] tabular">
         {belowOne("1h").map((r) => (
           <li key={r.asset} className="flex items-center gap-3">
-            <span aria-hidden className={`size-3 rounded-full border-2 border-ink ${r.k > 0 ? "bg-accent" : "bg-ground"}`} />
+            <span aria-hidden className={`size-3 rounded-full border-2 border-ink ${r.k > 0 ? "bg-ink" : "bg-ground"}`} />
             {fill(item, { asset: r.asset, k: fmtInt(r.k, lang), n: fmtInt(r.n, lang) })}
           </li>
         ))}
