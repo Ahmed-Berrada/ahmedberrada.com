@@ -374,12 +374,12 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
   return (
     <div className="relative flex h-full w-full flex-col">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="font-mono text-[12px] text-muted">{labels.title}</p>
+        <p className="font-mono text-micro text-muted">{labels.title}</p>
         <div className="flex items-center gap-2">
           <details className="relative" onToggle={(e) => readTable(e.currentTarget.open)}>
             <summary className="demo-button demo-button-quiet flex cursor-pointer list-none items-center">{labels.table}</summary>
             <div className="absolute top-full right-0 z-20 mt-2 max-h-72 w-[min(22rem,80vw)] overflow-auto rounded-[3px] border border-line-2 bg-sheet p-3">
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="w-full border-collapse text-left text-small">
                 <caption className="pb-2 text-left text-ink-2">{labels.tableCaption}</caption>
                 <thead>
                   <tr className="border-b border-line-2 text-ink-2">
@@ -409,7 +409,7 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       </div>
       <canvas ref={canvasRef} className="block min-h-0 w-full flex-1 touch-pan-y" role="img" aria-label={labels.aria} />
       {/* Below the graph on small screens, over its bottom edge where there is room. */}
-      <p className="pointer-events-none mt-2 text-right text-sm text-muted xl:absolute xl:right-10 xl:bottom-[10px] xl:mt-0">
+      <p className="pointer-events-none mt-2 text-right text-small text-muted xl:absolute xl:right-10 xl:bottom-[10px] xl:mt-0">
         <span className="pointer-coarse:hidden">{labels.hint}</span>
         <span className="hidden pointer-coarse:inline">{labels.hintTouch}</span>
       </p>

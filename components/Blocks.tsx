@@ -12,7 +12,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
         switch (b.t) {
           case "p":
             return (
-              <p key={i} className="mt-5 max-w-[44rem] text-lg leading-[1.7] text-ink-2 text-pretty">
+              <p key={i} className="mt-5 max-w-[44rem] text-prose leading-[1.7] text-ink-2 text-pretty">
                 <Rich text={b.text} lang={lang} />
               </p>
             );
@@ -24,7 +24,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
             );
           case "list":
             return (
-              <ul key={i} className="mt-5 max-w-[44rem] space-y-3 text-lg leading-[1.65] text-ink-2">
+              <ul key={i} className="mt-5 max-w-[44rem] space-y-3 text-prose leading-[1.65] text-ink-2">
                 {b.items.map((it) => (
                   <li key={it} className="relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3.5 before:bg-ink">
                     <Rich text={it} lang={lang} />
@@ -34,7 +34,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
             );
           case "code":
             return (
-              <pre key={i} tabIndex={0} role="region" aria-label={`Code: ${b.text.split("\n")[0]}`} className="scroll-x [--scroll-bg:var(--sheet)] my-6 overflow-x-auto rounded-[6px] border border-line bg-sheet p-4 font-mono text-[12.5px] leading-relaxed text-ink">
+              <pre key={i} tabIndex={0} role="region" aria-label={`Code: ${b.text.split("\n")[0]}`} className="scroll-x [--scroll-bg:var(--sheet)] my-6 overflow-x-auto rounded-[6px] border border-line bg-sheet p-4 font-mono text-label leading-relaxed text-ink">
                 <code>{b.text}</code>
               </pre>
             );
@@ -45,7 +45,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
               <figure key={i} className="my-8">
                 {/* Two-column tables wrap on phones; wider ones keep a minimum width and scroll, with a shadow cue. */}
                 <div className="scroll-x overflow-x-auto" tabIndex={0} role="region" aria-label={b.note ?? b.head.join(", ")}>
-                  <table className={`w-full border-collapse text-left text-[15px] ${b.head.length > 3 ? "min-w-[520px]" : ""}`}>
+                  <table className={`w-full border-collapse text-left text-small ${b.head.length > 3 ? "min-w-[520px]" : ""}`}>
                     <thead>
                       <tr className="border-b border-line-2">
                         {b.head.map((h, ci) => (
@@ -68,7 +68,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
                     </tbody>
                   </table>
                 </div>
-                {b.note && <figcaption className="mt-3 text-sm text-muted">{b.note}</figcaption>}
+                {b.note && <figcaption className="mt-3 text-small text-muted">{b.note}</figcaption>}
               </figure>
             );
           }

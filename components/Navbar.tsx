@@ -77,7 +77,7 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link href={home} className="font-display text-lg font-semibold tracking-tight">
+        <Link href={home} className="font-display text-prose font-semibold tracking-tight">
           Ahmed Berrada
         </Link>
 
@@ -98,7 +98,7 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-ink-2 transition-colors hover:text-ink">
             {t.github}
           </a>
-          <a href={altPath} hrefLang={t.switchLang} lang={t.switchLang} title={t.switchLabel} className="rounded-[3px] border border-ui px-2 py-1 font-mono text-xs transition-colors hover:border-ink">
+          <a href={altPath} hrefLang={t.switchLang} lang={t.switchLang} title={t.switchLabel} className="rounded-[3px] border border-ui px-2 py-1 font-mono text-micro transition-colors hover:border-ink">
             {t.switchShort}
           </a>
           <ThemeToggle label={t.theme} />

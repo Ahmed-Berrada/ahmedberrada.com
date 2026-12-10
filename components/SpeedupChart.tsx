@@ -27,10 +27,10 @@ export default function SpeedupChart({ t, lang }: { t: Dict["work"]["pricerChart
           return (
             <li key={r.id}>
               <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="text-sm">
+                <span className="text-small">
                   <span className={gpu ? "font-medium" : ""}>{r.label}</span> <span className="text-muted">{r.stack}</span>
                 </span>
-                <span className={`text-right font-mono text-sm tabular ${gpu ? "text-ink" : "text-ink-2"}`}>
+                <span className={`text-right font-mono text-small tabular ${gpu ? "text-ink" : "text-ink-2"}`}>
                   {fmtDec(ns, lang, ns < 10 ? 2 : 1)} ns{gpu ? `, ${fill(t.faster, { n: Math.round(vsNumpy(r.id)) })}` : ""}
                 </span>
               </div>
@@ -44,7 +44,7 @@ export default function SpeedupChart({ t, lang }: { t: Dict["work"]["pricerChart
           );
         })}
       </ul>
-      <figcaption className="mt-4 text-sm text-muted">
+      <figcaption className="mt-4 text-small text-muted">
         {fill(t.caption, { gpu: pricerRun.machine.gpu, cpu: pricerRun.machine.cpu, date: fmtDate(pricerRun.date, lang) })}
       </figcaption>
     </figure>

@@ -16,7 +16,7 @@ export default function MetroMap({ stops, lines, label }: { stops: Stop[]; lines
 
   return (
     <div>
-      <p className="mb-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs text-ink-2">
+      <p className="mb-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-micro text-ink-2">
         <span className="flex items-center gap-2">
           <span aria-hidden className="h-1 w-6 rounded bg-ink" />
           {lines.school}
@@ -69,10 +69,10 @@ export default function MetroMap({ stops, lines, label }: { stops: Stop[]; lines
               <div className={`lg:px-1 lg:text-center ${work ? "lg:[grid-row:3] lg:pt-3" : "lg:[grid-row:1] lg:self-end lg:pb-3"} lg:[grid-column:var(--col)]`}>
                 {/* On a phone the date sits before the name, on one line; on the desktop map it sits above. */}
                 <p className="leading-tight">
-                  <span className="mr-2 text-sm text-muted tabular lg:mr-0 lg:block">{s.when}</span>
-                  <span className={`leading-tight lg:mt-0.5 lg:block ${end || work ? "font-display text-lg font-semibold" : "font-medium"}`}>{s.name}</span>
+                  <span className="mr-2 text-small text-muted tabular lg:mr-0 lg:block">{s.when}</span>
+                  <span className={`leading-tight lg:mt-0.5 lg:block ${end || work ? "font-display text-prose font-semibold" : "font-medium"}`}>{s.name}</span>
                 </p>
-                <p className="mt-1 text-sm leading-snug text-pretty text-ink-2">{s.note}</p>
+                <p className="mt-1 text-small leading-snug text-pretty text-ink-2">{s.note}</p>
               </div>
             </li>
           );

@@ -34,11 +34,11 @@ function Project({
 }) {
   return (
     <article className="mt-12 border-t border-line pt-10 md:mt-16">
-      <div className={`grid gap-10 [&>*]:min-w-0 ${children ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20" : ""}`}>
+      <div className={`grid gap-10 [&>*]:min-w-0 ${children ? "lg:grid-cols-12 lg:gap-x-6" : ""}`}>
         {/* Beside a tall demo, the text column travels with it instead of leaving a void under the links. */}
-        <div className={children ? "lg:sticky lg:top-24 lg:self-start" : ""}>
-          <h3 className="font-display text-4xl leading-tight font-medium tracking-tight md:text-5xl">{title}</h3>
-          <p className="mt-3 mb-6 max-w-[40rem] text-lg leading-relaxed text-ink text-pretty">{plain}</p>
+        <div className={children ? "lg:sticky lg:top-24 lg:col-span-5 lg:self-start" : ""}>
+          <h3 className="font-display text-h3 font-medium tracking-tight">{title}</h3>
+          <p className="mt-3 mb-6 max-w-[40rem] text-prose leading-relaxed text-ink text-pretty">{plain}</p>
           <ul className="max-w-[40rem] space-y-3 text-ink-2">
             {facts.map((f) => (
               <li key={f} className="relative pl-6 leading-relaxed before:absolute before:top-[0.8em] before:left-0 before:h-px before:w-3.5 before:bg-ink">
@@ -61,7 +61,7 @@ function Project({
           </p>
           {extra && <div className="mt-12 max-w-[40rem]">{extra}</div>}
         </div>
-        {children}
+        {children && <div className="lg:col-span-6 lg:col-start-7">{children}</div>}
       </div>
     </article>
   );
@@ -71,9 +71,9 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
   return (
     <section id="work" className="border-t border-line-2 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] lg:items-end lg:gap-24">
-          <h2 className="font-display text-[clamp(38px,4.5vw,64px)] leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h2>
-          <p className="text-xl leading-relaxed text-pretty text-ink-2">{t.lede}</p>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-6">
+          <h2 className="font-display text-h2 font-semibold tracking-[-0.02em] lg:col-span-5">{t.title}</h2>
+          <p className="text-lead leading-relaxed text-pretty text-ink-2 lg:col-span-6 lg:col-start-7">{t.lede}</p>
         </div>
 
         <Project
@@ -89,7 +89,7 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
         >
           <PhoneReveal label={t.orderBook.show}>
             <LiveOrderBook t={t.orderBookUi} lang={lang} />
-            <p className="mt-3 text-sm text-muted">{t.orderBook.demo}</p>
+            <p className="mt-3 text-small text-muted">{t.orderBook.demo}</p>
           </PhoneReveal>
         </Project>
 
@@ -131,13 +131,13 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
         {/* Smaller projects: a name, a sentence and the code. No figures. */}
         <div className="mt-12 border-t border-line pt-10 md:mt-16">
           <h3 className="font-display text-2xl font-medium tracking-tight">{t.more.title}</h3>
-          <ul className="mt-5 grid gap-x-12 gap-y-6 md:grid-cols-3">
+          <ul className="mt-5 grid gap-x-6 gap-y-6 md:grid-cols-3">
             {t.more.items.map((m) => (
               <li key={m.href}>
                 <a href={m.href} target="_blank" rel="noreferrer" className="link link-tap font-medium">
                   {m.name}
                 </a>
-                <p className="mt-1 text-[15px] leading-relaxed text-pretty text-ink-2">{m.text}</p>
+                <p className="mt-1 text-small leading-relaxed text-pretty text-ink-2">{m.text}</p>
               </li>
             ))}
           </ul>

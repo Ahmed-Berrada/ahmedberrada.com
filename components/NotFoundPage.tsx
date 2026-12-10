@@ -15,7 +15,7 @@ export default function NotFoundPage({ lang }: { lang: Lang }) {
       <section className="mx-auto max-w-7xl px-5 pt-40 pb-32 md:px-8">
         <p className="text-ink-2">{t.code}</p>
         <h1 className="mt-3 font-display text-[clamp(44px,6.5vw,92px)] leading-[0.92] font-semibold tracking-[-0.02em]">{t.title}</h1>
-        <p className="mt-6 max-w-[36rem] text-xl text-ink-2">{t.body}</p>
+        <p className="mt-6 max-w-[36rem] text-lead text-ink-2">{t.body}</p>
         <p className="mt-10 flex flex-wrap gap-x-7 gap-y-3">
           <Link href={localPath(lang, "/")} className="link link-tap font-medium">
             {t.back}

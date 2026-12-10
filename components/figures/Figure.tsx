@@ -42,14 +42,14 @@ export default function Figure({ id, lang }: { id: FigureId; lang: Lang }) {
       return (
         <figure className="my-10 max-w-2xl">
           <LiveOrderBook t={d.work.orderBookUi} lang={lang} />
-          <figcaption className="mt-3 text-sm text-muted">{d.work.orderBook.demo}</figcaption>
+          <figcaption className="mt-3 text-small text-muted">{d.work.orderBook.demo}</figcaption>
         </figure>
       );
     case "mc-lab":
       return (
         <figure className="my-10 max-w-3xl">
           <MonteCarloLab t={d.work.mcUi} lang={lang} />
-          <figcaption className="mt-3 text-sm text-muted">{d.work.pricer.demo}</figcaption>
+          <figcaption className="mt-3 text-small text-muted">{d.work.pricer.demo}</figcaption>
         </figure>
       );
     case "mc-speedup":
