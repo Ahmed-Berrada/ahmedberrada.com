@@ -55,7 +55,8 @@ for (const width of [390, 1440]) {
       problems.push(...violations.map((v) => `axe ${v.id} (${v.impact}): ${v.nodes[0]?.target.join(" ")}`));
       // the same page in the dark theme: contrast is the part that can differ
       await page.emulateMedia({ colorScheme: "dark" });
-      await page.waitForTimeout(250);
+      // colours fade over --dur-base (200 ms): measure once the fade is over, not halfway through it
+      await page.waitForTimeout(600);
       const dark = await page.evaluate(() => window.axe.run({ runOnly: ["color-contrast"] }));
       problems.push(...dark.violations.map((v) => `axe dark ${v.id} (${v.impact}): ${v.nodes[0]?.target.join(" ")}`));
     }
