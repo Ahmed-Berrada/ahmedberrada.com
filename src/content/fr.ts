@@ -141,7 +141,7 @@ export const fr: Dict = {
     more: {
       title: "Autres projets",
       items: [
-        { name: "Risk Monitoring Dashboard", text: "Le risque d'un portefeuille de trois actifs : VaR et CVaR, drawdown, volatilité GARCH, détection de régimes et stress tests.", href: "https://github.com/Ahmed-Berrada/Risk-Monitoring-Dashboard" },
+        { name: "Mizan", text: "Une app de nutrition et d'entraînement pour iOS et Android, avec un scanner de produits dont le score santé explique chaque point retiré. Auto-hébergée, local-first.", href: "https://github.com/Ahmed-Berrada/mizan" },
         { name: "hikaya", text: "Dictée et notes de réunion en local, en anglais et en français, un fork de Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
         { name: "Market data pipeline", text: "Des données actions et crypto dans TimescaleDB, avec Airflow et FastAPI. Le code est public ; le service n'est pas hébergé.", href: "https://github.com/Ahmed-Berrada/Market_data_pipeline" },
       ],
@@ -155,6 +155,7 @@ export const fr: Dict = {
       ],
       note: "Lire la note",
       repo: "Le pricer sur GitHub",
+      show: "Afficher la simulation en direct",
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",
     },
     pricerChart: {
@@ -202,7 +203,12 @@ export const fr: Dict = {
       monteCarlo: "monte carlo",
       blackScholes: "black-scholes",
       absError: "erreur abs.",
-      aria: "Trajectoires de prix simulées par mouvement brownien géométrique, colorées selon qu'elles finissent au-dessus du strike, avec la distribution des prix finaux.",
+      aria: "Trajectoires de prix simulées du sous-jacent sur un an, dessinées en éventail : les bandes qui contiennent la moitié et les neuf dixièmes des trajectoires, leur médiane, le strike à 100, et la distribution des prix à l'échéance.",
+      convTitle: "L'estimation à mesure que les trajectoires s'accumulent, avec son intervalle à 95 %",
+      convAria: "L'estimation Monte Carlo du prix du call en fonction du nombre de trajectoires simulées, en échelle logarithmique de mille à un million, avec son intervalle de confiance à 95 % qui se resserre sur le prix exact de Black-Scholes.",
+      exact: "Black-Scholes {bs}",
+      today: "aujourd'hui",
+      maturity: "1 an",
     },
   },
   writing: {

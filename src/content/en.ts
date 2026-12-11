@@ -143,7 +143,7 @@ export const en = {
     more: {
       title: "More work",
       items: [
-        { name: "Risk Monitoring Dashboard", text: "Portfolio risk for a three-asset basket: VaR and CVaR, drawdown, GARCH volatility, regime detection and stress tests.", href: "https://github.com/Ahmed-Berrada/Risk-Monitoring-Dashboard" },
+        { name: "Mizan", text: "A nutrition and training app for iOS and Android with a product scanner whose health score explains every point it takes off. Self-hosted, local-first.", href: "https://github.com/Ahmed-Berrada/mizan" },
         { name: "hikaya", text: "Local-first dictation and meeting notes in English and French, a fork of Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
         { name: "Market data pipeline", text: "Stock and crypto data into TimescaleDB, with Airflow and FastAPI. The code is public; the service is not hosted.", href: "https://github.com/Ahmed-Berrada/Market_data_pipeline" },
       ],
@@ -157,6 +157,7 @@ export const en = {
       ],
       note: "Read the note",
       repo: "Pricer on GitHub",
+      show: "Show the live simulation",
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",
     },
     pricerChart: {
@@ -204,7 +205,12 @@ export const en = {
       monteCarlo: "monte carlo",
       blackScholes: "black-scholes",
       absError: "abs. error",
-      aria: "Simulated geometric Brownian motion price paths, coloured by whether they finish above the strike, with the distribution of terminal prices.",
+      aria: "Simulated price paths of the underlying over one year, drawn as a fan: the bands that hold half and nine tenths of the paths, their median, the strike at 100, and the distribution of prices at maturity.",
+      convTitle: "The estimate as paths accumulate, with its 95% interval",
+      convAria: "The Monte Carlo estimate of the call price against the number of simulated paths, on a log scale from a thousand to a million, with its 95% confidence interval narrowing onto the exact Black-Scholes price.",
+      exact: "Black-Scholes {bs}",
+      today: "today",
+      maturity: "1 year",
     },
   },
   writing: {

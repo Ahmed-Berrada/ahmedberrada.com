@@ -13,8 +13,9 @@
   pricer, then a "More work" list) -> Siemens (project + dated path) -> Writing (title, hook, date) -> About (intro,
   two-line metro map, education with the AWS certification, tools, languages; `#background` still lands there) ->
   Contact (email, copy, then one row: call, LinkedIn, GitHub, CV). No scroll rail: the nav marks the section being
-  read (`src/lib/useActiveSection.ts`). Only two interactive pieces: the hero graph and the order-book demo (behind a
-  button on phones); the VolArena figure and the pricer chart are static. Every number appears once per depth: a
+  read (`src/lib/useActiveSection.ts`). Three interactive pieces (owner's choice, 11 Dec 2026): the hero graph, the order-book demo and the
+  Monte Carlo simulation in the pricer card (both demos behind a button on phones, both start only when asked); the
+  VolArena figure and the pricer speed-up chart are static. Every number appears once per depth: a
   figure in the proof strip leaves its card (a card's figure may carry the numbers its facts summarise in words).
   Length with three cards (owner's choice, 9 Dec 2026): about 6,200 px on desktop, about 10.7 phone screens; do not
   let it grow.
@@ -57,8 +58,8 @@
   linking to its note (no case study). Its figures come from `src/content/bench/pricer.ts`, a copy of the repo's
   `results/gpu-rtx4050-laptop.json`: every timing names its card (RTX 4050 Laptop GPU, shared, float64) and its date.
   A run on another card (for example a Tesla T4) goes on the site only once its result file is in the repository.
-  "More work" lists Risk Monitoring Dashboard, hikaya and the market data pipeline (code public, service not hosted:
-  say so; its old URLs still redirect (307) to `#work`): a name, a sentence, a repository link, no figures. Any other
+  "More work" lists Mizan (nutrition and training app), hikaya and the market data pipeline (code public, service not hosted:
+  say so; its old URLs still redirect (307) to `#work`): a name, a sentence, a repository link, no figures. Never list the Risk Monitoring Dashboard: the owner did not build it. Any other
   project gets a place only once it ships, after a GitHub audit; no placeholder.
 - Case studies and notes end with `PageEnd` (next page, email, CV). Errors render `ErrorPage` per language; the 404 sits
   inside `SiteShell`.
@@ -98,7 +99,9 @@
   live in the case study). The radio demo shows a two-car New York subway train and labels every device in plain
   words; typing `sl` in its field sends an original ASCII steam locomotive across (a wink, never the main visual).
 - The radio demo is a figure in the Siemens case study (`radio-link`); the Monte Carlo lab and speed-up chart are
-  figures in their note (`mc-lab`, `mc-speedup`). `components/figures/Figure.tsx` maps the ids.
+  figures in their note (`mc-lab`, `mc-speedup`) and sit in the pricer card. The lab draws two panels from the worker's
+  frames: the paths as a fan (90% and 50% bands, median, strike, terminal histogram) and the estimate converging on
+  Black-Scholes with its 95% interval on a log scale; yellow marks only the latest estimate. `components/figures/Figure.tsx` maps the ids.
 
 ## Code map
 - `src/lib/traingraph.ts`: Marey train graph model. `src/lib/orderbook/*`: price-time priority book and seeded flow.
