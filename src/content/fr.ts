@@ -122,7 +122,7 @@ export const fr: Dict = {
         "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul, sur une machine partagée à 4 vCPU ; c'est l'écriture sur disque, pas l'appariement, qui fixe la limite. Le prototype C++ archivé dont il est issu est dans l'étude de cas.",
       ],
       demo: "Un portage TypeScript de la logique d'appariement du prototype C++, qui tourne dans cet onglet.",
-      repo: "Order_Book sur GitHub",
+      repo: "Order Book sur GitHub",
       prototype: "Prototype C++ sur GitHub",
       show: "Voir le carnet d'ordres en direct",
     },
@@ -145,7 +145,7 @@ export const fr: Dict = {
       title: "Autres projets",
       items: [
         { name: "Mizan", text: "Une app de nutrition et d'entraînement pour iOS et Android, avec un scanner de produits dont le score santé explique chaque point retiré. Auto-hébergée, local-first.", href: "https://github.com/Ahmed-Berrada/mizan" },
-        { name: "hikaya", text: "Dictée et notes de réunion en local, en anglais et en français, un fork de Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
+        { name: "Hikaya", text: "Dictée et notes de réunion en local, en anglais et en français, un fork de Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
         { name: "Market data pipeline", text: "Des données actions et crypto dans TimescaleDB, avec Airflow et FastAPI. Le code est public ; le service n'est pas hébergé.", href: "https://github.com/Ahmed-Berrada/Market_data_pipeline" },
       ],
     },

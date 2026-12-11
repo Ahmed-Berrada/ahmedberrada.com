@@ -53,9 +53,9 @@ export default function FlowDiagram({ uid, aria, width, height, nodes, edges, do
       <ol className="space-y-2 sm:hidden" aria-label={aria}>
         {steps.map((s, i) => (
           <li key={s.title}>
-            <div className={`rounded-[6px] border px-4 py-3 ${s.core ? "border-ink bg-ink text-ground" : "border-line-2 bg-sheet"}`}>
+            <div className={`rounded-[3px] bg-sheet px-4 py-3 ${s.core ? "border-2 border-ink" : "border border-ui"}`}>
               <p className="font-medium">{s.title}</p>
-              {s.sub && <p className={`font-mono text-micro ${s.core ? "text-ground/75" : "text-muted"}`}>{s.sub}</p>}
+              {s.sub && <p className="text-label text-muted">{s.sub}</p>}
             </div>
             {i < steps.length - 1 && <div className="mx-auto h-4 w-px bg-line-2" aria-hidden />}
           </li>
@@ -94,14 +94,14 @@ export default function FlowDiagram({ uid, aria, width, height, nodes, edges, do
           const subStart = 23 + (titleLines.length - 1) * 17 + 17;
           return (
             <g key={n.title}>
-              <rect x={n.x} y={n.y} width={n.w} height={n.h} rx={7} fill={n.core ? "var(--ink)" : "var(--sheet)"} stroke={n.core ? "var(--ink)" : "var(--line-2)"} />
+              <rect x={n.x} y={n.y} width={n.w} height={n.h} rx={3} fill="var(--sheet)" stroke={n.core ? "var(--ink)" : "var(--ui)"} strokeWidth={n.core ? 2 : 1} />
               {titleLines.map((l, i) => (
-                <text key={i} x={n.x + 12} y={n.y + 23 + i * 17} fontSize={14} fontWeight={600} fill={n.core ? "var(--ground)" : "var(--ink)"} fontFamily="var(--font-instrument)">
+                <text key={i} x={n.x + 12} y={n.y + 23 + i * 17} fontSize={14} fontWeight={600} fill="var(--ink)" fontFamily="var(--font-instrument)">
                   {l}
                 </text>
               ))}
               {subLines.map((l, i) => (
-                <text key={i} x={n.x + 12} y={n.y + subStart + i * 13} fontSize={SUB} fill={n.core ? "var(--ground)" : "var(--muted)"} opacity={n.core ? 0.75 : 1} fontFamily="var(--font-martian)">
+                <text key={i} x={n.x + 12} y={n.y + subStart + i * 13} fontSize={SUB} fill="var(--muted)" fontFamily="var(--font-instrument)">
                   {l}
                 </text>
               ))}

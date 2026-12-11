@@ -285,7 +285,8 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       const order = [highlight, 0, last, ...stationRows.map((_, i) => i)].filter((i, k, a) => i >= 0 && a.indexOf(i) === k);
       const shown: number[] = [];
       // On a narrow canvas, fewer names with more air between them (about six).
-      const minGap = width < 420 ? 28 : 12;
+      // 16px is one line of 10.5px type plus air: names never touch.
+      const minGap = width < 420 ? 28 : 16;
       for (const i of order) if (shown.every((j) => Math.abs(stationRows[i] - stationRows[j]) >= minGap)) shown.push(i);
       stationRows.forEach((py, i) => {
         if (!shown.includes(i)) return;
@@ -374,7 +375,7 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
   return (
     <div className="relative flex h-full w-full flex-col">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="font-mono text-micro text-muted">{labels.title}</p>
+        <p className="text-label text-muted">{labels.title}</p>
         <div className="flex items-center gap-2">
           <details className="relative" onToggle={(e) => readTable(e.currentTarget.open)}>
             <summary className="demo-button demo-button-quiet flex cursor-pointer list-none items-center">{labels.table}</summary>
@@ -409,7 +410,7 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       </div>
       <canvas ref={canvasRef} className="block min-h-0 w-full flex-1 touch-pan-y" role="img" aria-label={labels.aria} />
       {/* Below the graph on small screens, over its bottom edge where there is room. */}
-      <p className="pointer-events-none mt-2 text-right text-small text-muted xl:absolute xl:right-10 xl:bottom-[10px] xl:mt-0">
+      <p className="pointer-events-none mt-3 text-label text-muted">
         <span className="pointer-coarse:hidden">{labels.hint}</span>
         <span className="hidden pointer-coarse:inline">{labels.hintTouch}</span>
       </p>

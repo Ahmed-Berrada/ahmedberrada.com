@@ -124,7 +124,7 @@ export const en = {
         "Measured after it was right: about 2.2 million commands a second through matching alone, on a shared 4 vCPU machine; writing to disk, not matching, sets the limit. The archived C++ prototype it grew from is in the case study.",
       ],
       demo: "A TypeScript port of the C++ prototype's matching logic, running in this tab.",
-      repo: "Order_Book on GitHub",
+      repo: "Order Book on GitHub",
       prototype: "C++ prototype on GitHub",
       show: "Show the live order book",
     },
@@ -147,7 +147,7 @@ export const en = {
       title: "More work",
       items: [
         { name: "Mizan", text: "A nutrition and training app for iOS and Android with a product scanner whose health score explains every point it takes off. Self-hosted, local-first.", href: "https://github.com/Ahmed-Berrada/mizan" },
-        { name: "hikaya", text: "Local-first dictation and meeting notes in English and French, a fork of Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
+        { name: "Hikaya", text: "Local-first dictation and meeting notes in English and French, a fork of Handy.", href: "https://github.com/Ahmed-Berrada/hikaya" },
         { name: "Market data pipeline", text: "Stock and crypto data into TimescaleDB, with Airflow and FastAPI. The code is public; the service is not hosted.", href: "https://github.com/Ahmed-Berrada/Market_data_pipeline" },
       ],
     },
