@@ -100,7 +100,7 @@ export const notesFr: Note[] = [
       },
       {
         t: "p",
-        text: "Une limite du test de crash : tuer la JVM avec SIGKILL prouve l'ordre (journalisé avant d'être acquitté) et le rejeu, mais pas la synchronisation elle-même, car le système d'exploitation garde dans son cache de pages les écritures d'un processus tué. Les tests de coupure de courant, et le regroupement de plusieurs commandes par synchronisation, restent à faire.",
+        text: "Une limite du test de crash : tuer la JVM avec SIGKILL prouve l'ordre (journalisé avant d'être acquitté) et le rejeu, mais pas la synchronisation elle-même, car le système d'exploitation garde dans son cache de pages les écritures d'un processus tué. Les tests de coupure de courant restent à faire.",
       },
       { t: "p", text: "Code et décisions : [Order Book](/work/order-book)." },
     ],

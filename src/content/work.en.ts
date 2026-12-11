@@ -158,7 +158,7 @@ export const casesEn: CaseStudy[] = [
             t: "p",
             text: "Half of the operations finish in under 150 ns and 99% in under 460 ns. The slowest 0.1% take 900 ns or more, up to a maximum of about 1.6 ms.",
           },
-          { t: "h", text: "The 70 ms outlier is a hash map rehash" },
+          { t: "h", text: "The 68 to 73 ms outlier is a hash map rehash" },
           {
             t: "p",
             text: "In the 50 million run the maximum latency is 68 to 73 ms: 68 ms in the two runs I traced for the experiment below, 72 to 73 ms in the three runs of the results table. In both traced runs it happens at the same operation, number 26,749,413. With a fixed seed that is a deterministic event. At that point the benchmark's list holds about 9.4 million ids, and the engine's id-to-order `std::unordered_map` is not pre-sized, so a rehash is the obvious suspect.",
@@ -301,7 +301,7 @@ export const casesEn: CaseStudy[] = [
         blocks: [
           {
             t: "p",
-            text: "I remain test bench owner until the apprenticeship ends in August 2027. From September 2027 I am looking for a permanent role: critical or embedded software, test and validation tooling, or performance-sensitive systems.",
+            text: "I remain test bench owner until the apprenticeship ends in August 2027. From September 2027 I am looking for a permanent role: trading and market systems first, then AI and ML infrastructure and critical software.",
           },
         ],
       },
