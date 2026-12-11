@@ -31,7 +31,7 @@ export const fr: Dict = {
   hero: {
     name: "Ahmed Berrada",
     role: "Ingénieur logiciel & IA. Je construis des systèmes de trading et de marché qui doivent être justes d'abord, rapides ensuite.",
-    open: "Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
+    open: "Diplômé de l'ESIEA (majeure IA) en 2027. Disponible pour un CDI à Paris dès septembre 2027, ou pour un poste à l'étranger avec parrainage de visa.",
     proof: "Chez Siemens Mobility, j'ai construit de zéro l'outil qui teste le logiciel d'un projet en technologie 5G, déployé d'abord sur le métro de New York. Les équipes en France et en Inde l'utilisent aujourd'hui.",
     email: "M'écrire",
     cv: "CV (PDF)",
@@ -58,9 +58,9 @@ export const fr: Dict = {
   proof: {
     label: "Trois chiffres, chacun avec sa source",
     items: [
-      { value: "1,8 µs", text: "99e centile du temps d'appariement d'une commande dans le moteur Java, sur une machine partagée à 4 vCPU.", source: "Order Book", href: "#work" },
-      { value: "300+", text: "scénarios de test livrés pour un projet 5G de Siemens Mobility, déployé d'abord sur le métro de New York.", source: "Siemens Mobility", href: "#siemens" },
-      { value: "1 331", text: "heures de backtest sur cinq modèles de prévision IA. Le test en direct, pré-enregistré, rend son premier verdict le 27 février 2027.", source: "VolArena", href: "#work" },
+      { value: "1,8 µs", text: "99e centile du temps d'appariement d'une commande dans le moteur Java, sur une machine partagée à 4 vCPU.", source: "Order Book", href: "#order-book" },
+      { value: "300+", text: "scénarios de test livrés avec l'outillage de test que j'ai construit chez Siemens Mobility, utilisé par des équipes en France et en Inde.", source: "Siemens Mobility", href: "#siemens" },
+      { value: "1 331", text: "fenêtres d'une heure par actif dans le backtest, toutes postérieures à la sortie de chaque modèle. Le test en direct, pré-enregistré, rend son premier verdict le 27 février 2027.", source: "VolArena", href: "#volarena" },
     ],
   },
   siemens: {
@@ -113,19 +113,21 @@ export const fr: Dict = {
     lede: "Des projets personnels. Chacun renvoie vers son code et vers une étude de cas qui dit ce qui a été mesuré, et comment.",
     caseCta: "Lire l'étude",
     orderBook: {
+      caseCta: "Étude de cas Order Book",
       title: "Order Book",
       plain:
         "Le cœur d'une plateforme de négociation en Java 21, construit pour être juste d'abord : ordres en FIX 4.4 ou en REST, chacun journalisé avant d'être apparié, et l'état exact reconstruit après un crash.",
       facts: [
         "Vérifié par des tests de propriétés, un modèle de référence, un test de crash avec SIGKILL et des tests de session FIX sur un vrai socket, avec des seuils de couverture et de score de mutation en CI.",
-        "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul, sur une machine partagée à 4 vCPU ; c'est l'écriture sur disque, pas l'appariement, qui fixe la limite. Le prototype C++, archivé, tournait à 149 ns médianes par opération sur un portable.",
+        "Mesuré une fois correct : environ 2,2 millions de commandes par seconde pour l'appariement seul, sur une machine partagée à 4 vCPU ; c'est l'écriture sur disque, pas l'appariement, qui fixe la limite. Le prototype C++ archivé dont il est issu est dans l'étude de cas.",
       ],
-      demo: "Un portage TypeScript de la structure du prototype, qui tourne dans cet onglet.",
+      demo: "Un portage TypeScript de la logique d'appariement du prototype C++, qui tourne dans cet onglet.",
       repo: "Order_Book sur GitHub",
       prototype: "Prototype C++ sur GitHub",
       show: "Voir le carnet d'ordres en direct",
     },
     volarena: {
+      caseCta: "Étude de cas VolArena",
       title: "VolArena",
       plain:
         "Les nouveaux modèles de prévision IA battent-ils vraiment les modèles financiers classiques sur la volatilité, une fois le test impossible à truquer ? Un benchmark en direct et pré-enregistré sur le Bitcoin, l'Ether et Solana.",
@@ -153,7 +155,7 @@ export const fr: Dict = {
         "Le même calcul sur 100 millions de trajectoires avec NumPy sur un thread CPU, puis sur un GPU de portable avec CuPy et avec un noyau CUDA écrit à la main ; le graphique donne le temps par trajectoire et nomme la machine. Une carte de portable partagée avec le bureau : à lire comme un ordre de grandeur.",
         "Chaque estimation vient avec son erreur standard et son écart à la formule fermée : un pricer rapide mais faux se voit tout de suite.",
       ],
-      note: "Lire la note",
+      note: "La note sur le pricer",
       repo: "Le pricer sur GitHub",
       show: "Afficher la simulation en direct",
       demo: "Ici dans cet onglet, sans GPU : la même estimation, comparée au prix exact de Black-Scholes.",

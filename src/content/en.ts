@@ -33,7 +33,7 @@ export const en = {
   hero: {
     name: "Ahmed Berrada",
     role: "Software & AI engineer. I build trading and market systems that have to be right first, then fast.",
-    open: "Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
+    open: "Graduating from ESIEA (AI major) in 2027. Open to a permanent role from September 2027: in Paris, or abroad with visa sponsorship.",
     proof: "At Siemens Mobility I built, from scratch, the tool that tests the software of a 5G project, first deployed on New York's subway. The teams in France and India use it today.",
     email: "Email me",
     cv: "CV (PDF)",
@@ -60,9 +60,9 @@ export const en = {
   proof: {
     label: "Three figures, each with its source",
     items: [
-      { value: "1.8 µs", text: "99th-percentile time to match one command in the Java engine, on a shared 4 vCPU machine.", source: "Order Book", href: "#work" },
-      { value: "300+", text: "test scenarios delivered for a Siemens Mobility 5G project, first deployed on New York's subway.", source: "Siemens Mobility", href: "#siemens" },
-      { value: "1,331", text: "hours of backtest across five AI forecasting models. The live, pre-registered test reports on 27 February 2027.", source: "VolArena", href: "#work" },
+      { value: "1.8 µs", text: "99th-percentile time to match one command in the Java engine, on a shared 4 vCPU machine.", source: "Order Book", href: "#order-book" },
+      { value: "300+", text: "test scenarios delivered with the test tooling I built at Siemens Mobility, used by teams in France and India.", source: "Siemens Mobility", href: "#siemens" },
+      { value: "1,331", text: "one-hour windows per asset in the backtest, all after every model's release. The live, pre-registered test reports on 27 February 2027.", source: "VolArena", href: "#volarena" },
     ],
   },
   siemens: {
@@ -115,19 +115,21 @@ export const en = {
     lede: "Personal projects. Each links to its code and to a case study that says what was measured, and how.",
     caseCta: "Read the case study",
     orderBook: {
+      caseCta: "Order Book case study",
       title: "Order Book",
       plain:
         "The core of a trading venue in Java 21, built to be right first: orders over FIX 4.4 or REST, each one journaled before it is matched, and the exact state rebuilt after a crash.",
       facts: [
         "Checked by property-based tests, a reference model, a SIGKILL crash test and FIX session tests over a real socket, with coverage and mutation-score gates in CI.",
-        "Measured after it was right: about 2.2 million commands a second through matching alone, on a shared 4 vCPU machine; writing to disk, not matching, sets the limit. The archived C++ prototype ran at a 149 ns median per operation on a laptop.",
+        "Measured after it was right: about 2.2 million commands a second through matching alone, on a shared 4 vCPU machine; writing to disk, not matching, sets the limit. The archived C++ prototype it grew from is in the case study.",
       ],
-      demo: "A TypeScript port of the prototype's structure, running in this tab.",
+      demo: "A TypeScript port of the C++ prototype's matching logic, running in this tab.",
       repo: "Order_Book on GitHub",
       prototype: "C++ prototype on GitHub",
       show: "Show the live order book",
     },
     volarena: {
+      caseCta: "VolArena case study",
       title: "VolArena",
       plain:
         "Do new AI forecasting models really beat classic finance models on market volatility, once the test cannot be gamed? A live, pre-registered benchmark on Bitcoin, Ether and Solana.",
@@ -155,7 +157,7 @@ export const en = {
         "The same 100 million-path pricing with NumPy on one CPU thread, then on a laptop GPU with CuPy and with a hand-written CUDA kernel; the chart gives the time per path and names the machine. A laptop card shared with the desktop: read it as an order of magnitude.",
         "Every estimate comes with its standard error and its distance to the closed form: a fast pricer that is wrong shows at once.",
       ],
-      note: "Read the note",
+      note: "The pricer note",
       repo: "Pricer on GitHub",
       show: "Show the live simulation",
       demo: "Running in this tab, not on a GPU: the same estimate, checked against the exact Black-Scholes price.",

@@ -16,6 +16,7 @@ interface ProjectLink {
 }
 
 function Project({
+  id,
   title,
   plain,
   facts,
@@ -24,6 +25,8 @@ function Project({
   extra,
   children,
 }: {
+  /** Anchor of the card, for links from the proof strip. */
+  id: string;
   title: string;
   plain: string;
   facts: string[];
@@ -34,7 +37,7 @@ function Project({
   children?: React.ReactNode;
 }) {
   return (
-    <article className="mt-12 border-t border-line pt-10 md:mt-16">
+    <article id={id} className="mt-12 scroll-mt-20 border-t border-line pt-10 md:mt-16">
       <div className={`grid gap-10 [&>*]:min-w-0 ${children ? "lg:grid-cols-12 lg:gap-x-6" : ""}`}>
         {/* Beside a tall demo, the text column travels with it instead of leaving a void under the links. */}
         <div className={children ? "lg:sticky lg:top-24 lg:col-span-5 lg:self-start" : ""}>
@@ -79,11 +82,12 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
 
         <Project
           lang={lang}
+          id="order-book"
           title={t.orderBook.title}
           plain={t.orderBook.plain}
           facts={t.orderBook.facts}
           links={[
-            { label: t.caseCta, href: "/work/order-book", internal: true },
+            { label: t.orderBook.caseCta, href: "/work/order-book", internal: true },
             { label: t.orderBook.repo, href: "https://github.com/Ahmed-Berrada/Order_Book" },
             { label: t.orderBook.prototype, href: "https://github.com/Ahmed-Berrada/lob-engine" },
           ]}
@@ -96,11 +100,12 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
 
         <Project
           lang={lang}
+          id="volarena"
           title={t.volarena.title}
           plain={t.volarena.plain}
           facts={t.volarena.facts}
           links={[
-            { label: t.caseCta, href: "/work/volarena", internal: true },
+            { label: t.volarena.caseCta, href: "/work/volarena", internal: true },
             { label: t.volarena.leaderboard, href: "https://ahmed-berrada.github.io/volarena/" },
             { label: t.volarena.repo, href: "https://github.com/Ahmed-Berrada/volarena" },
           ]}
@@ -116,6 +121,7 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
 
         <Project
           lang={lang}
+          id="pricer"
           title={t.pricer.title}
           plain={t.pricer.plain}
           facts={t.pricer.facts}
