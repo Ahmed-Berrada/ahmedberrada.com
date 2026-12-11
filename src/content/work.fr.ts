@@ -62,18 +62,6 @@ export const casesFr: CaseStudy[] = [
             text: "Demandes et offres sont deux arbres de prix `std::map`, donc le meilleur prix est à `begin()`. Chaque niveau de prix est une liste doublement chaînée intrusive d'ordres, dans l'ordre d'arrivée, et chaque ordre est pris dans un bloc de pool préalloué : ajouter ou retirer un ordre revient à quelques écritures de pointeurs. Une table de hachage de l'identifiant vers l'ordre donne une annulation en O(1).",
           },
           { t: "figure", id: "lob-structure" },
-          {
-            t: "table",
-            head: ["Opération", "Coût"],
-            rows: [
-              ["Ajout, sans appariement", "O(log n)"],
-              ["Ajout, exécuté au meilleur niveau", "O(1)"],
-              ["Ajout, balayage de K niveaux", "O(K + log n)"],
-              ["Annulation", "O(1) en moyenne (table de hachage)"],
-              ["Meilleure demande ou meilleure offre", "O(1)"],
-            ],
-            note: "n est le nombre de niveaux de prix actifs.",
-          },
         ],
       },
       {
@@ -118,57 +106,28 @@ export const casesFr: CaseStudy[] = [
             t: "p",
             text: "De bout en bout, un client en boucle ouverte qui compte chaque blocage (sans omission coordonnée) fait passer environ 12 000 requêtes FIX par seconde avec un p99 sous 0,1 s, contre environ 3 000 en REST, client et marché partageant les mêmes 4 vCPU. Au-delà, la latence grimpe (p99 vers 0,5 s à 16 000 par seconde) ; à 20 000 la file de l'instrument est pleine et les nouveaux ordres sont refusés aussitôt avec `OVERLOADED` au lieu de laisser la latence croître sans limite.",
           },
-          {
-            t: "p",
-            text: "Tous les chiffres ci-dessous sont ceux du prototype C++ et ne disent rien du code Java.",
-          },
           { t: "h", text: "Vitesse : le prototype C++" },
           {
             t: "p",
-            text: "Trois séries de chiffres issues du programme de benchmark du prototype (`bench/benchmark.cpp`). La première est celle que son README a d'abord publiée. Les deux autres sont les miennes, obtenues avec le script indiqué à la section Reproduire, sur un HP ProBook 450 G7.",
+            text: "Tous les chiffres de cette partie sont ceux du prototype C++ et ne disent rien du code Java. Trois séries issues de son programme de benchmark (`bench/benchmark.cpp`) : la première est celle que son README a d'abord publiée, les deux autres sont les miennes, obtenues avec le script de la section Reproduire, sur un HP ProBook 450 G7.",
           },
           { t: "figure", id: "lob-results" },
-          { t: "h", text: "Comment lire ces chiffres" },
           {
             t: "p",
-            text: "Le benchmark mélange 60 % d'ajouts, 25 % d'annulations et 15 % d'ordres agressifs autour d'un prix milieu (mid), avec la graine 42. Il chronomètre chaque opération avec deux lectures de `std::chrono::high_resolution_clock`. Sur ce portable, cette paire coûte environ 15 ns, mesurés avec une zone chronométrée vide, et n'est pas soustraite.",
+            text: "Comment les lire. Le benchmark mélange 60 % d'ajouts, 25 % d'annulations et 15 % d'ordres agressifs autour d'un prix milieu, avec la graine 42, et encadre chaque opération de deux lectures d'horloge qui coûtent environ 15 ns et ne sont pas soustraites. La zone chronométrée contient aussi les tirages aléatoires et la tenue de la liste des annulations : chaque chiffre est donc une borne supérieure du temps propre au moteur.",
           },
           {
             t: "p",
-            text: "La zone chronométrée contient aussi les tirages aléatoires de prix et de quantité et la tenue de la liste des identifiants à annuler : chaque chiffre est donc une borne supérieure du temps propre au moteur. Le tirage qui choisit l'action est hors de la zone chronométrée mais dans l'horloge du débit, ce qui explique que le débit soit un peu inférieur à l'inverse de la latence moyenne.",
-          },
-          {
-            t: "p",
-            text: "Les limites de ce benchmark. L'horloge est `high_resolution_clock`, qui sous libstdc++ est l'horloge système et n'est pas monotone : `steady_clock` serait le bon outil. Les prix sont tirés sur la même plage de 1 000 ticks des deux côtés, donc beaucoup d'ajouts croisent et s'exécutent aussitôt, et la liste des annulations garde les identifiants d'ordres déjà exécutés, donc certaines annulations sont des recherches qui échouent : la répartition 60/25/15 décrit le tirage, pas le travail effectué. Enfin, il mesure le temps de service d'une opération après l'autre, pas la latence sous un débit d'arrivée donné.",
-          },
-          { t: "h", text: "Pourquoi 5 et 50 millions d'opérations diffèrent" },
-          {
-            t: "p",
-            text: "Le README annonçait 5 millions d'opérations après un échauffement, mais jusqu'en novembre 2026 le benchmark committé exécutait 50 millions d'opérations, avec l'appel d'échauffement en commentaire. Même moteur, médiane différente : 149 ns à 5 millions d'opérations, 229 ns à 50 millions. Le benchmark exécute désormais la méthode que décrit le README.",
-          },
-          {
-            t: "p",
-            text: "La liste des annulations grandit d'environ 0,35 identifiant par opération (60 % d'ajouts moins 25 % d'annulations) : les dernières opérations touchent donc beaucoup plus de mémoire. Je n'ai pas profilé le comportement du cache. C'est mon explication, pas une mesure.",
+            text: "Ses limites. L'horloge est `high_resolution_clock`, qui sous libstdc++ n'est pas monotone : `steady_clock` serait le bon outil. Les deux côtés tirent leurs prix sur la même plage de 1 000 ticks, donc beaucoup d'ajouts s'exécutent aussitôt, et certaines annulations visent des ordres déjà exécutés : la répartition 60/25/15 décrit le tirage, pas le travail effectué. Enfin, il mesure le temps de service d'une opération après l'autre, pas la latence sous un débit d'arrivée donné.",
           },
           { t: "figure", id: "lob-histogram" },
           {
             t: "p",
-            text: "La moitié des opérations se terminent en moins de 150 ns et 99 % en moins de 460 ns. Les 0,1 % les plus lentes prennent 900 ns ou plus, jusqu'à un maximum d'environ 1,6 ms.",
-          },
-          { t: "h", text: "Le pic de 68 à 73 ms est un rehash de table de hachage" },
-          {
-            t: "p",
-            text: "Dans l'exécution à 50 millions, la latence maximale va de 68 à 73 ms : 68 ms dans les deux exécutions tracées pour l'expérience ci-dessous, 72 à 73 ms dans les trois exécutions du tableau de résultats. Dans les deux exécutions tracées, elle survient à la même opération, la numéro 26 749 413. Avec une graine fixe, c'est un événement déterministe. À ce moment, la liste du benchmark contient environ 9,4 millions d'identifiants, et le `std::unordered_map` du moteur (identifiant vers ordre) n'est pas pré-dimensionné : un rehash est le suspect évident.",
+            text: "La moitié des opérations se terminent en moins de 150 ns et 99 % en moins de 460 ns. Les 0,1 % les plus lentes prennent 900 ns ou plus, jusqu'à environ 1,6 ms. Le README n'a pas noté la machine de ses premiers chiffres : je ne peux donc pas expliquer l'écart entre son P99,9 de 5,5 µs et mes 0,9 µs. Lancez le script sur votre machine : ces chiffres sont faits pour être vérifiés.",
           },
           {
             t: "p",
-            text: "Je l'ai testé sur une copie de travail. Construire la table avec 30 millions de buckets d'emblée ramène le maximum entre 1,1 et 1,4 ms et fait passer le débit de 3,25 à 4,25 millions d'opérations par seconde. Le moteur n'est pas modifié. Le prix à payer est la mémoire : le tableau de buckets représente à lui seul environ 240 Mo.",
-          },
-          { t: "figure", id: "id-map-probe" },
-          { t: "h", text: "Questions ouvertes" },
-          {
-            t: "p",
-            text: "Le README n'a pas noté quelle machine avait produit ses premiers chiffres : je ne peux donc pas savoir si l'écart entre son P99,9 de 5,5 µs et mes 0,9 µs vient du matériel, de la charge ou d'une autre version du code. Mes exécutions ont eu lieu sur un portable avec le gouverneur powersave, sans épinglage de cœur, avec une charge moyenne d'environ 1,2 due à des processus d'arrière-plan. Lancez le script sur votre machine : ces chiffres sont faits pour être vérifiés.",
+            text: "Jusqu'en novembre 2026, le benchmark committé exécutait 50 millions d'opérations, et non les 5 millions que décrivait le README : une médiane de 229 ns au lieu de 149 ns, et un maximum de 68 à 73 ms. Ce maximum est un seul rehash de table de hachage, à la même opération à chaque exécution, et dimensionner la table d'emblée le ramène vers 1 ms. La note [Lire une queue de latence sans se raconter d'histoires](/writing/reading-a-latency-tail) raconte comment je l'ai trouvé.",
           },
         ],
       },

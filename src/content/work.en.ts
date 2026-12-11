@@ -65,18 +65,6 @@ export const casesEn: CaseStudy[] = [
             text: "Bids and asks are two `std::map` price trees, so the best price is at `begin()`. Each price level is an intrusive doubly linked list of orders in arrival order, and every order is carved from a pre-allocated pool block, so adding or removing one is a handful of pointer writes. A hash map from order id to order gives O(1) cancel.",
           },
           { t: "figure", id: "lob-structure" },
-          {
-            t: "table",
-            head: ["Operation", "Cost"],
-            rows: [
-              ["Add, no match", "O(log n)"],
-              ["Add, filled at the best level", "O(1)"],
-              ["Add, sweeping K levels", "O(K + log n)"],
-              ["Cancel", "O(1) on average (hash lookup)"],
-              ["Best bid or best ask", "O(1)"],
-            ],
-            note: "n is the number of active price levels.",
-          },
         ],
       },
       {
@@ -121,57 +109,28 @@ export const casesEn: CaseStudy[] = [
             t: "p",
             text: "End to end, an open-loop client that counts every stall (no coordinated omission) gets about 12,000 FIX requests a second through with a p99 under 0.1 s, against about 3,000 over REST, client and venue sharing the same 4 vCPUs. Above that, latency climbs (p99 about 0.5 s at 16,000 a second); at 20,000 the instrument's queue is full and new orders are refused at once with `OVERLOADED` instead of letting latency grow without bound.",
           },
-          {
-            t: "p",
-            text: "Every figure below is the C++ prototype's and says nothing about the Java code.",
-          },
           { t: "h", text: "Speed: the C++ prototype" },
           {
             t: "p",
-            text: "Three sets of numbers from the prototype's benchmark program (`bench/benchmark.cpp`). The first is what its README first published. The other two are mine, from the script linked under How to reproduce, on an HP ProBook 450 G7.",
+            text: "Every figure in this part is the C++ prototype's and says nothing about the Java code. Three sets of numbers from its benchmark program (`bench/benchmark.cpp`): the first is what its README first published, the other two are mine, from the script under How to reproduce, on an HP ProBook 450 G7.",
           },
           { t: "figure", id: "lob-results" },
-          { t: "h", text: "How to read these numbers" },
           {
             t: "p",
-            text: "The benchmark mixes 60% adds, 25% cancels and 15% aggressive orders around a mid price, with seed 42. It times every operation with two reads of `std::chrono::high_resolution_clock`. On this laptop that pair costs about 15 ns, measured with an empty timed region, and it is not subtracted.",
+            text: "How to read them. The benchmark mixes 60% adds, 25% cancels and 15% aggressive orders around a mid price, with seed 42, and wraps each operation in two clock reads that cost about 15 ns and are not subtracted. The timed region also holds the random draws and the bookkeeping of the cancel list, so every figure is an upper bound on the engine's own time.",
           },
           {
             t: "p",
-            text: "The timed region also contains the random price and quantity draws and the bookkeeping of the list of ids to cancel, so every figure is an upper bound on the engine's own time. The draw that picks the action sits outside the timed region but inside the throughput clock, which is why throughput is a little below one over the mean.",
-          },
-          {
-            t: "p",
-            text: "Limits of this benchmark. The clock is `high_resolution_clock`, which on libstdc++ is the system clock and is not monotonic; `steady_clock` would be the right tool. Prices are drawn over the same 1,000-tick range on both sides, so many adds cross and trade at once, and the cancel list keeps the ids of orders already filled, so some cancels are lookups that miss: the 60/25/15 split describes the dice, not the work done. And it measures service time one operation after another, not latency under a given arrival rate.",
-          },
-          { t: "h", text: "Why 5 million and 50 million operations differ" },
-          {
-            t: "p",
-            text: "The README described 5 million operations after a warm-up, but until November 2026 the committed benchmark ran 50 million operations with the warm-up call commented out. Same engine, different median: 149 ns at 5 million operations, 229 ns at 50 million. The benchmark now runs the method the README describes.",
-          },
-          {
-            t: "p",
-            text: "The cancel list grows by about 0.35 ids per operation (60% adds minus 25% cancels), so late operations touch much more memory. I have not profiled the cache behaviour. That is my explanation, not a measurement.",
+            text: "Its limits. The clock is `high_resolution_clock`, which on libstdc++ is not monotonic: `steady_clock` would be the right tool. Both sides draw prices over the same 1,000-tick range, so many adds trade at once, and some cancels look up orders already filled: the 60/25/15 split describes the dice, not the work done. And it measures service time one operation after another, not latency under a given arrival rate.",
           },
           { t: "figure", id: "lob-histogram" },
           {
             t: "p",
-            text: "Half of the operations finish in under 150 ns and 99% in under 460 ns. The slowest 0.1% take 900 ns or more, up to a maximum of about 1.6 ms.",
-          },
-          { t: "h", text: "The 68 to 73 ms outlier is a hash map rehash" },
-          {
-            t: "p",
-            text: "In the 50 million run the maximum latency is 68 to 73 ms: 68 ms in the two runs I traced for the experiment below, 72 to 73 ms in the three runs of the results table. In both traced runs it happens at the same operation, number 26,749,413. With a fixed seed that is a deterministic event. At that point the benchmark's list holds about 9.4 million ids, and the engine's id-to-order `std::unordered_map` is not pre-sized, so a rehash is the obvious suspect.",
+            text: "Half of the operations finish in under 150 ns and 99% in under 460 ns. The slowest 0.1% take 900 ns or more, up to about 1.6 ms. The README did not record the machine behind its first figures, so I cannot explain the gap between its 5.5 µs P99.9 and my 0.9 µs: run the script on your own machine, the numbers are meant to be checked.",
           },
           {
             t: "p",
-            text: "I tested it on a scratch copy. Constructing the map with 30 million buckets up front drops the maximum to 1.1 to 1.4 ms and lifts throughput from 3.25 to 4.25 million operations a second. The engine is unchanged. The price is memory: the bucket array alone is about 240 MB.",
-          },
-          { t: "figure", id: "id-map-probe" },
-          { t: "h", text: "Open questions" },
-          {
-            t: "p",
-            text: "The README did not record which machine produced its first figures, so I cannot tell whether the gap between its 5.5 µs P99.9 and my 0.9 µs is hardware, load or a different version of the code. My runs were on a laptop with the powersave governor, no core pinning and a load average around 1.2 from background processes. Run the script on your own machine: the numbers are meant to be checked.",
+            text: "Until November 2026 the committed benchmark ran 50 million operations, not the 5 million its README described: a 229 ns median instead of 149 ns, and a maximum of 68 to 73 ms. That maximum is one hash map rehash, at the same operation in every run, and sizing the map up front brings it down to about 1 ms. The note [Reading a latency tail without fooling yourself](/writing/reading-a-latency-tail) tells how I found it.",
           },
         ],
       },
