@@ -1,7 +1,7 @@
 import { SCALE, belowOne, ratioGrid, ratioText, volarena, type Horizon } from "@/src/content/bench/volarena";
 import type { Dict } from "@/src/content";
 import type { Lang } from "@/src/content/types";
-import { fill, fmtDate, fmtInt } from "@/src/lib/format";
+import { fill, fmtDate, fmtDec, fmtInt } from "@/src/lib/format";
 
 type T = Dict["figures"]["vol"];
 
@@ -48,6 +48,7 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
           <div key={h} className={hi > 0 ? "mt-10" : ""}>
             <p id={titleId} className="font-medium">
               {fill(t.table, { horizon: t.horizons[h], n: fmtInt(n, lang) })}
+              <span className="block text-small font-normal text-ink-2">{t.tableSub}</span>
             </p>
             {hi === 0 && <Legend t={t} />}
             <div className={`scroll-x overflow-x-auto ${hi > 0 ? "mt-3" : ""}`} tabIndex={0} role="region" aria-labelledby={titleId}>
@@ -58,8 +59,16 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
                       {t.model}
                     </th>
                     {g.assets.map((a) => (
-                      <th key={a} scope="col" className="px-2 py-2 font-medium text-ink-2">
+                      <th key={a} scope="col" className="px-2 pt-2 pb-1 font-medium text-ink-2">
                         {a}
+                        {/* the scale every dot below is drawn on */}
+                        <span aria-hidden className="relative mt-1 block h-4 font-mono text-micro font-normal text-muted">
+                          {[0.8, 1, 1.2].map((v) => (
+                            <span key={v} className="absolute top-0 -translate-x-1/2" style={{ left: pos(v) }}>
+                              {fmtDec(v, lang, 1)}
+                            </span>
+                          ))}
+                        </span>
                       </th>
                     ))}
                   </tr>
@@ -104,7 +113,8 @@ export default function VolRatios({ t, lang, horizons, id }: { t: T; lang: Lang;
 }
 
 /** On a phone, the home card's proof in three lines, from the same data; the full table is in the case study. */
-export function VolSummary({ title, item, lang }: { title: string; item: string; lang: Lang }) {
+export function VolSummary({ title, item, week, lang }: { title: string; item: string; week: string; lang: Lang }) {
+  const w = belowOne("1w");
   return (
     <div className="border-t border-line pt-5">
       <p className="text-small text-ink-2">{title}</p>
@@ -116,6 +126,7 @@ export function VolSummary({ title, item, lang }: { title: string; item: string;
           </li>
         ))}
       </ul>
+      <p className="mt-3 text-small text-ink-2">{fill(week, { k: fmtInt(Math.max(...w.map((r) => r.k)), lang), n: fmtInt(w[0].n, lang) })}</p>
     </div>
   );
 }

@@ -115,7 +115,7 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
             <VolRatios t={figures.vol} lang={lang} horizons={["1h"]} id="vol-home" />
           </div>
           <div className="md:hidden">
-            <VolSummary title={t.volarena.summaryTitle} item={t.volarena.summaryItem} lang={lang} />
+            <VolSummary title={t.volarena.summaryTitle} item={t.volarena.summaryItem} week={t.volarena.summaryWeek} lang={lang} />
           </div>
         </Project>
 
