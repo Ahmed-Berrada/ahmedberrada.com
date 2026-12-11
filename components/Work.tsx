@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FigureFrame from "./FigureFrame";
 import LiveOrderBook from "./LiveOrderBook";
 import PhoneReveal from "./PhoneReveal";
 import MonteCarloLab from "./MonteCarloLab";
@@ -112,7 +113,9 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
         >
           {/* The full table from a tablet up; on a phone, its three-line summary (the table is in the case study). */}
           <div className="hidden md:block">
-            <VolRatios t={figures.vol} lang={lang} horizons={["1h"]} id="vol-home" />
+            <FigureFrame>
+              <VolRatios t={figures.vol} lang={lang} horizons={["1h"]} id="vol-home" />
+            </FigureFrame>
           </div>
           <div className="md:hidden">
             <VolSummary title={t.volarena.summaryTitle} item={t.volarena.summaryItem} week={t.volarena.summaryWeek} lang={lang} />
@@ -134,8 +137,10 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
             <MonteCarloLab t={t.mcUi} lang={lang} />
             <p className="mt-3 text-small text-muted">{t.pricer.demo}</p>
           </PhoneReveal>
-          <div className="mt-10">
-            <SpeedupChart t={t.pricerChart} lang={lang} />
+          <div className="mt-6">
+            <FigureFrame>
+              <SpeedupChart t={t.pricerChart} lang={lang} />
+            </FigureFrame>
           </div>
         </Project>
 
