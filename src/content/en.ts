@@ -45,7 +45,7 @@ export const en = {
       up: "to Court Sq",
       dwell: "at {station}, leaves in {s} s",
       run: "{s} s to {station}",
-      hint: "Move the pointer over the graph to read the timetable.",
+      hint: "Move the pointer over the graph, or focus it and use the arrow keys, to read the timetable.",
       hintTouch: "Touch the graph to read the timetable.",
       pause: "pause",
       play: "play",
@@ -54,7 +54,7 @@ export const en = {
       colTrain: "Train",
       colTo: "Direction",
       colNow: "Now",
-      aria: "A live train graph of New York's Crosstown line, with an illustrative timetable: each line is a train running between the 21 stations from Court Sq to Church Av. Moving the pointer reads the timetable.",
+      aria: "A live train graph of New York's Crosstown line, with an illustrative timetable: each line is a train running between the 21 stations from Court Sq to Church Av. Moving the pointer, or the arrow keys once it has focus, reads the timetable.",
     },
   },
   proof: {

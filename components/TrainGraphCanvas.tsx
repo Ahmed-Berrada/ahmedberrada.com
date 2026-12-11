@@ -75,7 +75,8 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
   useEffect(() => {
     namesRef.current = stations;
   });
-  const state = useRef({ now: 0, pointer: null as { x: number; y: number } | null, dirty: true });
+  // `key` is the train chosen with the arrow keys: read at the "now" edge, like a pointer resting there.
+  const state = useRef({ now: 0, pointer: null as { x: number; y: number } | null, key: null as number | null, dirty: true });
   const labelsRef = useRef(labels);
   useEffect(() => {
     labelsRef.current = labels;
@@ -173,10 +174,16 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       }
 
       // Pointer time and the train nearest to it
-      const p = s.pointer;
-      const tc = p ? s.now - (R - 12 - p.x) / pxPerS() : null;
+      let p = s.pointer;
       let hit: { tr: Train; y: number } | null = null;
-      if (tc !== null && p) {
+      const keyed = p ? undefined : g.trains.find((tr) => tr.id === s.key);
+      const keyY = keyed ? g.positionAt(keyed, s.now - 1) : null;
+      if (keyed && keyY !== null) {
+        p = { x: xOf(s.now - 1), y: yOf(keyY) };
+        hit = { tr: keyed, y: keyY };
+      }
+      const tc = p ? s.now - (R - 12 - p.x) / pxPerS() : null;
+      if (tc !== null && p && !hit) {
         let best = 22;
         for (const tr of g.trains) {
           const y = g.positionAt(tr, tc);
@@ -356,6 +363,28 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       if (e.pointerType === "touch") release = window.setTimeout(clear, TOUCH_HOLD_MS);
       else clear();
     };
+    // Arrow keys step through the trains running now, top to bottom; Escape lets go.
+    const key = (e: KeyboardEvent) => {
+      const running = graph.trains
+        .map((tr) => ({ id: tr.id, y: graph.positionAt(tr, s.now - 1) }))
+        .filter((r): r is { id: number; y: number } => r.y !== null)
+        .sort((a, b) => a.y - b.y);
+      if (e.key === "Escape") s.key = null;
+      else if (["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(e.key) && running.length) {
+        e.preventDefault();
+        const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+        const i = running.findIndex((r) => r.id === s.key);
+        s.key = running[i < 0 ? (step > 0 ? 0 : running.length - 1) : (i + step + running.length) % running.length].id;
+      } else return;
+      s.pointer = null;
+      update();
+    };
+    const blur = () => {
+      s.key = null;
+      update();
+    };
+    canvas.addEventListener("keydown", key);
+    canvas.addEventListener("blur", blur);
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerdown", move);
     canvas.addEventListener("pointerleave", leave);
@@ -366,6 +395,8 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
       scheme.removeEventListener("change", resize);
       window.removeEventListener("themechange", resize);
       io.disconnect();
+      canvas.removeEventListener("keydown", key);
+      canvas.removeEventListener("blur", blur);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerdown", move);
       canvas.removeEventListener("pointerleave", leave);
@@ -408,7 +439,7 @@ export default function TrainGraphCanvas({ labels, stations }: Props) {
           )}
         </div>
       </div>
-      <canvas ref={canvasRef} className="block min-h-0 w-full flex-1 touch-pan-y" role="img" aria-label={labels.aria} />
+      <canvas ref={canvasRef} tabIndex={0} className="block min-h-0 w-full flex-1 touch-pan-y rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" role="img" aria-label={labels.aria} />
       {/* Below the graph on small screens, over its bottom edge where there is room. */}
       <p className="pointer-events-none mt-3 text-label text-muted">
         <span className="pointer-coarse:hidden">{labels.hint}</span>
