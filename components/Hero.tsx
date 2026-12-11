@@ -49,7 +49,7 @@ export default function Hero({ t, cvHref }: Props) {
           </div>
         </div>
 
-        <div className="mt-10 h-[300px] sm:h-[360px] xl:col-span-6 xl:col-start-7 xl:mt-3 xl:h-[480px] xl:pl-10">
+        <div className="mt-10 h-[440px] xl:col-span-6 xl:col-start-7 xl:mt-3 xl:h-[480px] xl:pl-10">
           <TrainGraphCanvas labels={t.graph} stations={crosstownStations} />
         </div>
       </div>

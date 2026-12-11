@@ -17,7 +17,7 @@
   Monte Carlo simulation in the pricer card (both demos behind a button on phones, both start only when asked); the
   VolArena figure and the pricer speed-up chart are static. Every number appears once per depth: a
   figure in the proof strip leaves its card (a card's figure may carry the numbers its facts summarise in words).
-  Length with three cards (owner's choice, 9 Dec 2026): about 6,200 px on desktop, about 10.7 phone screens; do not
+  Length with three cards (owner's choice, 9 Dec 2026): about 6,200 px on desktop, about 11 phone screens (the hero graph is 440px tall below xl so its 21 stations stay readable); do not
   let it grow.
 - Stack: Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, vitest. Deployed on Vercel.
 - Two languages: English at `/`, French under `/fr`. Route groups `(en)` and `(fr)/fr` each have their own root layout
