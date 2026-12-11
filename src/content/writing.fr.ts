@@ -11,12 +11,12 @@ export const notesFr: Note[] = [
     blocks: [
       {
         t: "p",
-        text: "lob-engine, le prototype C++ de mon carnet d'ordres, a d'abord publié une médiane de 163 ns et un P99.9 de 5 517 ns, soit environ 34 fois la médiane. Un tel rapport demande une explication. Voici comment j'ai cherché ce qu'il y avait derrière une queue de latence, et ce que j'ai trouvé.",
+        text: "lob-engine, le prototype C++ de mon carnet d'ordres, a d'abord publié une médiane de 163 ns et un P99,9 de 5 517 ns, soit environ 34 fois la médiane. Un tel rapport demande une explication. Voici comment j'ai cherché ce qu'il y avait derrière une queue de latence, et ce que j'ai trouvé.",
       },
       { t: "h", text: "Étape 1 : rendre la mesure répétable" },
       {
         t: "p",
-        text: "J'ai écrit un petit script qui recompile le moteur sur une copie de travail, applique la méthode que le README énonce (5 millions d'opérations, 100 000 d'échauffement), l'exécute plusieurs fois et enregistre la machine, le compilateur, la charge et chaque exécution. Sur mon portable, huit exécutions ont donné une médiane de 149 ns, un P99 de 460 ns et un P99.9 de 909 ns. La médiane et le P99 ont varié de moins de 3 % d'une exécution à l'autre, le P99.9 d'environ 8 %.",
+        text: "J'ai écrit un petit script qui recompile le moteur sur une copie de travail, applique la méthode que le README énonce (5 millions d'opérations, 100 000 d'échauffement), l'exécute plusieurs fois et enregistre la machine, le compilateur, la charge et chaque exécution. Sur mon portable, huit exécutions ont donné une médiane de 149 ns, un P99 de 460 ns et un P99,9 de 909 ns. La médiane et le P99 ont varié de moins de 3 % d'une exécution à l'autre, le P99,9 d'environ 8 %.",
       },
       { t: "h", text: "Étape 2 : savoir ce que coûte le chronomètre" },
       {
@@ -100,7 +100,7 @@ export const notesFr: Note[] = [
       },
       {
         t: "p",
-        text: "Une limite du test de crash : tuer la JVM avec SIGKILL prouve l'ordre (journalisé avant d'être acquitté) et le rejeu, mais pas la synchronisation elle-même, car le système d'exploitation garde dans son cache de pages les écritures d'un processus tué. Les tests de coupure de courant, et le regroupement de plusieurs commandes par synchronisation, restent à faire.",
+        text: "Une limite du test de crash : tuer la JVM avec SIGKILL prouve l'ordre (journalisé avant d'être acquitté) et le rejeu, mais pas la synchronisation elle-même, car le système d'exploitation garde dans son cache de pages les écritures d'un processus tué. Les tests de coupure de courant restent à faire.",
       },
       { t: "p", text: "Code et décisions : [Order Book](/work/order-book)." },
     ],

@@ -155,7 +155,7 @@ export const casesFr: CaseStudy[] = [
             t: "p",
             text: "La moitié des opérations se terminent en moins de 150 ns et 99 % en moins de 460 ns. Les 0,1 % les plus lentes prennent 900 ns ou plus, jusqu'à un maximum d'environ 1,6 ms.",
           },
-          { t: "h", text: "Le pic de 70 ms est un rehash de table de hachage" },
+          { t: "h", text: "Le pic de 68 à 73 ms est un rehash de table de hachage" },
           {
             t: "p",
             text: "Dans l'exécution à 50 millions, la latence maximale va de 68 à 73 ms : 68 ms dans les deux exécutions tracées pour l'expérience ci-dessous, 72 à 73 ms dans les trois exécutions du tableau de résultats. Dans les deux exécutions tracées, elle survient à la même opération, la numéro 26 749 413. Avec une graine fixe, c'est un événement déterministe. À ce moment, la liste du benchmark contient environ 9,4 millions d'identifiants, et le `std::unordered_map` du moteur (identifiant vers ordre) n'est pas pré-dimensionné : un rehash est le suspect évident.",
@@ -168,7 +168,7 @@ export const casesFr: CaseStudy[] = [
           { t: "h", text: "Questions ouvertes" },
           {
             t: "p",
-            text: "Le README n'a pas noté quelle machine avait produit ses premiers chiffres : je ne peux donc pas savoir si l'écart entre son P99.9 de 5,5 µs et mes 0,9 µs vient du matériel, de la charge ou d'une autre version du code. Mes exécutions ont eu lieu sur un portable avec le gouverneur powersave, sans épinglage de cœur, avec une charge moyenne d'environ 1,2 due à des processus d'arrière-plan. Lancez le script sur votre machine : ces chiffres sont faits pour être vérifiés.",
+            text: "Le README n'a pas noté quelle machine avait produit ses premiers chiffres : je ne peux donc pas savoir si l'écart entre son P99,9 de 5,5 µs et mes 0,9 µs vient du matériel, de la charge ou d'une autre version du code. Mes exécutions ont eu lieu sur un portable avec le gouverneur powersave, sans épinglage de cœur, avec une charge moyenne d'environ 1,2 due à des processus d'arrière-plan. Lancez le script sur votre machine : ces chiffres sont faits pour être vérifiés.",
           },
         ],
       },
@@ -298,7 +298,7 @@ export const casesFr: CaseStudy[] = [
         blocks: [
           {
             t: "p",
-            text: "Je reste responsable du banc de test jusqu'à la fin de l'alternance, en août 2027. À partir de septembre 2027, je cherche un CDI : logiciel critique ou embarqué, outillage de test et de validation, ou systèmes où la performance compte.",
+            text: "Je reste responsable du banc de test jusqu'à la fin de l'alternance, en août 2027. À partir de septembre 2027, je cherche un CDI : systèmes de trading et de marché d'abord, puis infrastructure IA et ML et logiciel critique.",
           },
         ],
       },

@@ -35,17 +35,20 @@ export default function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       />
       <JsonLd data={breadcrumbJsonLd(lang, [[c.title, `/work/${c.slug}`]])} />
       {/* Same container as the home page, so the article lines up with the nav and the footer. */}
-      <article className="mx-auto max-w-7xl px-5 pt-32 pb-24 md:px-8">
-        <div className="max-w-5xl">
+      {/* The 12-column grid of the home page: the header on 8 columns, the facts in a rail on the last 4,
+          then the sections across the full width, so every right edge lines up with the nav. */}
+      <article className="mx-auto max-w-7xl px-5 pt-32 pb-24 md:px-8 lg:grid lg:grid-cols-12 lg:gap-x-6">
+        <div className="lg:col-span-8">
           <p>
             <Link href={`${localPath(lang, "/")}#work`} className="link link-tap text-small">
               {t.case.back}
             </Link>
           </p>
-          <h1 className="mt-6 max-w-[48rem] font-display text-[clamp(36px,5vw,64px)] leading-[0.98] font-semibold tracking-[-0.02em] text-balance">{c.title}</h1>
+          <h1 className="mt-6 max-w-[48rem] font-display text-h1 leading-[0.98] font-semibold tracking-[-0.02em] text-balance">{c.title}</h1>
           <p className="mt-6 max-w-[40rem] text-lead leading-relaxed text-pretty">{c.plain}</p>
+        </div>
 
-          <dl className="mt-10 grid gap-x-10 gap-y-3 border-y border-line py-6 text-small sm:grid-cols-[8rem_1fr]">
+        <dl className="mt-10 grid gap-x-10 gap-y-3 border-y border-line py-6 text-small sm:grid-cols-[8rem_1fr] lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:mt-14 lg:grid-cols-1 lg:gap-y-1 lg:self-start lg:border-y-0 lg:border-l lg:py-0 lg:pl-6 lg:[&>dt:not(:first-child)]:mt-4">
             <dt className="text-muted">{t.case.status}</dt>
             <dd className="text-ink-2">{c.status}</dd>
             <dt className="text-muted">{t.case.stack}</dt>
@@ -64,11 +67,12 @@ export default function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
                 </dd>
               </>
             )}
-          </dl>
+        </dl>
 
+        <div className="lg:col-span-12">
           {c.sections.map((s) => (
             <section key={s.id} id={s.id} className="mt-20">
-              <h2 className="font-display text-3xl leading-tight font-semibold tracking-[-0.02em] md:text-4xl">{t.case.sections[s.id]}</h2>
+              <h2 className="font-display text-h3 leading-tight font-semibold tracking-[-0.02em]">{t.case.sections[s.id]}</h2>
               <Blocks blocks={s.blocks} lang={lang} />
             </section>
           ))}

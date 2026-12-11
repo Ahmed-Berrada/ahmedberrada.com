@@ -21,8 +21,13 @@ export default function SiteShell({ lang, path, children }: Props) {
   return (
     <>
       <Navbar t={t.nav} lang={lang} altPath={altPath} cvHref={cv?.href ?? null} />
-      <main id="main">{children}</main>
-      <Footer t={t} lang={lang} altPath={altPath} />
+      {/* On a short page the footer still sits at the bottom of the screen. */}
+      <div className="flex min-h-dvh flex-col">
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer t={t} lang={lang} altPath={altPath} />
+      </div>
     </>
   );
 }

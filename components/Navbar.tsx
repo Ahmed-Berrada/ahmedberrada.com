@@ -98,12 +98,12 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
           <a href={LINKS.github} target="_blank" rel="noreferrer" className="text-ink-2 transition-colors hover:text-ink">
             {t.github}
           </a>
-          <a href={altPath} hrefLang={t.switchLang} lang={t.switchLang} title={t.switchLabel} className="rounded-[3px] border border-ui px-2 py-1 font-mono text-micro transition-colors hover:border-ink">
+          <a href={altPath} hrefLang={t.switchLang} lang={t.switchLang} title={t.switchLabel} className="btn btn-quiet btn-sm">
             {t.switchShort}
           </a>
           <ThemeToggle label={t.theme} />
           {cvHref && (
-            <a href={cvHref} download className="rounded-[3px] bg-ink px-3.5 py-1.5 text-ground transition-colors hover:bg-ink-2 active:translate-y-px">
+            <a href={cvHref} download className="btn btn-sm">
               {t.cv}
             </a>
           )}
@@ -126,7 +126,7 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
             className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ground px-5 pb-4 transition-[opacity,translate] duration-200 ease-out starting:-translate-y-1 starting:opacity-0 lg:hidden"
           >
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 font-display text-2xl">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 font-display text-title">
                 {l.label}
               </Link>
             ))}

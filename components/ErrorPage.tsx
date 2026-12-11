@@ -8,7 +8,7 @@ export default function ErrorPage({ lang, reset }: { lang: Lang; reset: () => vo
   return (
     <main id="main" className="mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-center px-5 py-24 md:px-8">
       <p className="text-ink-2">{t.code}</p>
-      <h1 className="mt-3 font-display text-5xl leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h1>
+      <h1 className="mt-3 font-display text-h1 leading-[0.95] font-semibold tracking-[-0.02em]">{t.title}</h1>
       <p className="mt-6 max-w-[36rem] text-lead text-ink-2">{t.body}</p>
       <p className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
         <button type="button" onClick={reset} className="link link-tap">

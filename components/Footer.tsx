@@ -9,7 +9,7 @@ export default function Footer({ t, lang, altPath }: { t: Dict; lang: Lang; altP
   // show last year's date all January.
   const year = [...getCases(lang).map((c) => c.updated), ...getNotes(lang).map((n) => n.date)].sort().at(-1)?.slice(0, 4);
   return (
-    <footer className="mx-auto max-w-7xl px-5 pt-8 pb-12 md:px-8">
+    <footer className="mx-auto w-full max-w-7xl px-5 pt-8 pb-12 md:px-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t border-line pt-8 text-small text-ink-2">
         <p>
           {fill(t.footer.rights, { year: year ?? "" })}. {t.footer.live}

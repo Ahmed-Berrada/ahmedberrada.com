@@ -100,7 +100,7 @@ export const notesEn: Note[] = [
       },
       {
         t: "p",
-        text: "One limit of the crash test: killing the JVM with SIGKILL proves the order (journaled before acknowledged) and the replay, but not the sync itself, because the operating system keeps a killed process's writes in its page cache. Power-loss testing, and grouping several commands per sync, are still open.",
+        text: "One limit of the crash test: killing the JVM with SIGKILL proves the order (journaled before acknowledged) and the replay, but not the sync itself, because the operating system keeps a killed process's writes in its page cache. Power-loss testing is still open.",
       },
       { t: "p", text: "Code and decisions: [Order Book](/work/order-book)." },
     ],
