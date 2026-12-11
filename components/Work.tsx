@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LiveOrderBook from "./LiveOrderBook";
 import PhoneReveal from "./PhoneReveal";
+import MonteCarloLab from "./MonteCarloLab";
 import SpeedupChart from "./SpeedupChart";
 import VolRatios, { VolSummary } from "./figures/VolRatios";
 import { localPath } from "@/src/lib/seo";
@@ -123,7 +124,11 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
             { label: t.pricer.repo, href: "https://github.com/Ahmed-Berrada/Monte-Carlo-Option-Pricing" },
           ]}
         >
-          <div className="max-w-2xl">
+          <PhoneReveal label={t.pricer.show}>
+            <MonteCarloLab t={t.mcUi} lang={lang} />
+            <p className="mt-3 text-small text-muted">{t.pricer.demo}</p>
+          </PhoneReveal>
+          <div className="mt-10">
             <SpeedupChart t={t.pricerChart} lang={lang} />
           </div>
         </Project>
