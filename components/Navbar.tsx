@@ -126,7 +126,7 @@ export default function Navbar({ t, lang, altPath, cvHref }: Props) {
             className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ground px-5 pb-4 transition-[opacity,translate] duration-200 ease-out starting:-translate-y-1 starting:opacity-0 lg:hidden"
           >
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 font-display text-2xl">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 font-display text-title">
                 {l.label}
               </Link>
             ))}

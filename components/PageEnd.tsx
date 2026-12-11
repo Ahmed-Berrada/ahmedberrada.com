@@ -16,11 +16,11 @@ export default function PageEnd({ lang, next }: { lang: Lang; next: { title: str
       <div>
         <p className="text-small text-muted">{next ? t.next : ""}</p>
         {next ? (
-          <Link href={localPath(lang, next.path)} className="link mt-2 inline-block font-display text-2xl leading-tight font-medium text-balance md:text-3xl">
+          <Link href={localPath(lang, next.path)} className="link mt-2 inline-block font-display text-title leading-tight font-medium text-balance">
             {next.title}
           </Link>
         ) : (
-          <Link href={localPath(lang, "/writing")} className="link mt-2 inline-block font-display text-2xl font-medium md:text-3xl">
+          <Link href={localPath(lang, "/writing")} className="link mt-2 inline-block font-display text-title font-medium">
             {t.allNotes}
           </Link>
         )}

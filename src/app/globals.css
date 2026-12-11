@@ -113,6 +113,14 @@
   --text-h3--line-height: 1.1;
   --text-h2: clamp(36px, 4.5vw, 56px);
   --text-h2--line-height: 0.98;
+  /* Page titles: case studies, notes, the writing index and the 404. The hero name is the one larger size. */
+  --text-h1: clamp(36px, 5vw, 60px);
+  --text-h1--line-height: 1;
+  --text-display: clamp(56px, 8vw, 112px);
+  --text-display--line-height: 0.9;
+  /* Titles inside a section: a note in a list, the next page, a sub-heading in an article. */
+  --text-title: clamp(22px, 2vw, 28px);
+  --text-title--line-height: 1.2;
   /* Three durations, one curve: colour and opacity; underlines, nav, buttons; things that enter. */
   --dur-fast: 120ms;
   --dur-base: 200ms;

@@ -146,7 +146,7 @@ export default function Work({ t, figures, lang }: { t: Dict["work"]; figures: D
 
         {/* Smaller projects: a name, a sentence and the code. No figures. */}
         <div className="mt-12 border-t border-line pt-10 md:mt-16">
-          <h3 className="font-display text-2xl font-medium tracking-tight">{t.more.title}</h3>
+          <h3 className="font-display text-title font-medium tracking-tight">{t.more.title}</h3>
           <ul className="mt-5 grid gap-x-6 gap-y-6 md:grid-cols-3">
             {t.more.items.map((m) => (
               <li key={m.href}>

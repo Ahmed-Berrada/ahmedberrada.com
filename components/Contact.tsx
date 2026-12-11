@@ -21,7 +21,7 @@ export default function Contact({ t, cvHref }: Props) {
         <p className="mt-8 max-w-[38rem] text-lead leading-relaxed text-ink-2 text-pretty">{t.lede}</p>
 
         <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <a href={`mailto:${LINKS.email}`} className="link font-display text-2xl md:text-4xl">
+          <a href={`mailto:${LINKS.email}`} className="link font-display text-title md:text-h3">
             {LINKS.email}
           </a>
           <CopyEmail copy={t.copy} copied={t.copied} />

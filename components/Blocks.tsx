@@ -18,7 +18,7 @@ export default function Blocks({ blocks, lang, heading = "h3" }: { blocks: Block
             );
           case "h":
             return (
-              <H key={i} className="mt-12 max-w-[44rem] font-display text-2xl leading-tight font-medium tracking-tight">
+              <H key={i} className="mt-12 max-w-[44rem] font-display text-title leading-tight font-medium tracking-tight">
                 {b.text}
               </H>
             );
