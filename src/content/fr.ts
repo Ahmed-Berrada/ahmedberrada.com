@@ -132,7 +132,7 @@ export const fr: Dict = {
       plain:
         "Les nouveaux modèles de prévision IA battent-ils vraiment les modèles financiers classiques sur la volatilité, une fois le test impossible à truquer ? Un benchmark en direct et pré-enregistré sur le Bitcoin, l'Ether et Solana.",
       facts: [
-        "Pour l'instant, dans un backtest sur des heures postérieures à la sortie de chaque modèle : à une heure, les cinq modèles de fondation ont une perte moyenne plus basse qu'un log-HAR saisonnier sur le Bitcoin et Solana, mais seul Chronos-2 sur l'Ether. À une semaine, face à un log-HAR simple, aucun.",
+        "Pour l'instant, dans un backtest sur des fenêtres horaires postérieures à la sortie de chaque modèle : à une heure, les cinq modèles de fondation ont une perte moyenne plus basse qu'un log-HAR saisonnier sur le Bitcoin et Solana, mais seul Chronos-2 sur l'Ether. À une semaine, face à un log-HAR simple, aucun.",
         "Une prévision ne compte que si deux autorités extérieures l'ont horodatée avant l'ouverture de sa fenêtre. En direct depuis le 29 novembre 2026 ; premier regard confirmatoire le 27 février 2027. Article en brouillon.",
       ],
       summaryTitle: "À une heure, en backtest : modèles dont la perte moyenne est plus basse que la référence",

@@ -168,13 +168,12 @@ body::after {
 /* Horizontal scrollers: a soft shadow appears on the side that has more content, and disappears at the end
    (Lea Verou's scrolling shadows; the covers scroll with the content, the shadows stay put). */
 .scroll-x {
-  --scroll-bg: var(--ground);
   background:
-    linear-gradient(to right, var(--scroll-bg) 30%, transparent) left / 40px 100% no-repeat local,
-    linear-gradient(to left, var(--scroll-bg) 30%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to right, var(--scroll-bg, var(--ground)) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--scroll-bg, var(--ground)) 30%, transparent) right / 40px 100% no-repeat local,
     radial-gradient(farthest-side at 0 50%, var(--shade), transparent) left / 14px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / 14px 100% no-repeat scroll;
-  background-color: var(--scroll-bg);
+  background-color: var(--scroll-bg, var(--ground));
 }
 /* The one control each live demo depends on: filled while it invites a press, quiet while the demo runs. */
 .demo-button {

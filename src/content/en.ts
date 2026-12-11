@@ -134,7 +134,7 @@ export const en = {
       plain:
         "Do new AI forecasting models really beat classic finance models on market volatility, once the test cannot be gamed? A live, pre-registered benchmark on Bitcoin, Ether and Solana.",
       facts: [
-        "So far, in a backtest on hours after every model's release: one hour ahead, all five foundation models have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana, but only Chronos-2 on Ether. One week ahead, against a plain log-HAR, none does.",
+        "So far, in a backtest on hourly windows after every model's release: one hour ahead, all five foundation models have a lower mean loss than a seasonal log-HAR on Bitcoin and Solana, but only Chronos-2 on Ether. One week ahead, against a plain log-HAR, none does.",
         "A forecast counts only if two outside authorities timestamped it before its window opened. Live since 29 November 2026; first confirmatory look on 27 February 2027. Paper in draft.",
       ],
       summaryTitle: "One hour ahead, in backtest: models with a lower mean loss than the benchmark",
