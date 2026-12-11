@@ -83,6 +83,11 @@
   `text-h2`. No `text-xs`, `text-sm` or `text-[..px]` in components. One layout grid: sections that split use
   `lg:grid-cols-12 lg:gap-x-6` (text on 5 columns, the instrument from column 7; Writing 4 + 7; About 4 / 5 / 3), never
   a one-off `lg:grid-cols-[...]`. `src/lib/design-system.test.ts` enforces all three (type, grid, no hex colour).
+- Page titles use `text-h1` (case studies, notes, /writing, 404); the hero name alone is larger (`text-display`).
+  Titles inside sections use `text-title`. Case studies and notes sit on the same 12-column grid: header on 8 columns,
+  the facts rail on the last 4, the body across the width. One button: `.btn` (solid, the main action) and
+  `.btn-quiet`, sizes default (48px) and `.btn-sm` / `.demo-button` (36px); defined in the components layer so
+  utilities win. Work-card figures sit in `components/FigureFrame.tsx`, like the live instruments.
 - Avoid template tells: no uppercase eyebrows, no 01/02 numbering unless the content is a sequence, no `A · B · C`
   meta strings, no arrow glyphs on links, no icon set, no fade-up on every section. Links use `.link`.
 - Demos start only when asked (order book, Monte Carlo). The Monte Carlo simulation runs in a Web Worker

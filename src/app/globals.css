@@ -175,24 +175,32 @@ body::after {
     radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / 14px 100% no-repeat scroll;
   background-color: var(--scroll-bg, var(--ground));
 }
-/* The one control each live demo depends on: filled while it invites a press, quiet while the demo runs. */
-.demo-button {
-  min-height: 2.25rem;
-  padding-inline: 0.9rem;
+/* In the components layer, so utilities such as `hidden` or `grid` on a button still win. */
+@layer components {
+/* One button, two looks and two sizes. Solid: the main action. Quiet: everything else (a 1px --ui border).
+   `.demo-button` is the small size, used inside instruments and next to them. */
+.btn, .demo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   border: 1px solid var(--ink);
   border-radius: 3px;
   background: var(--ink);
   color: var(--ground);
-  font-family: var(--font-martian), monospace;
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-weight: 500;
   white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease-out-quint), color var(--dur-fast) var(--ease-out-quint), border-color var(--dur-fast) var(--ease-out-quint), transform var(--dur-fast) var(--ease-out-quint);
 }
-.demo-button:hover { background: var(--ink-2); border-color: var(--ink-2); }
-.demo-button-quiet:hover { background: var(--sunken); color: var(--ink); border-color: var(--ink); }
-.demo-button:active { transform: scale(0.97); }
-.demo-button-quiet { background: transparent; color: var(--ink-2); border-color: var(--ui); }
-@media (pointer: coarse) { .demo-button { min-height: 2.75rem; } }
+.btn { min-height: 3rem; padding-inline: 1.25rem; font-size: 17px; }
+.btn-sm, .demo-button { min-height: 2.25rem; padding-inline: 0.85rem; font-size: 14px; }
+.btn:hover, .demo-button:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn-quiet, .demo-button-quiet { background: transparent; color: var(--ink); border-color: var(--ui); }
+.btn-quiet:hover, .demo-button-quiet:hover { background: var(--sunken); color: var(--ink); border-color: var(--ink); }
+.btn:active, .demo-button:active { transform: scale(0.97); }
+@media (pointer: coarse) { .btn-sm, .demo-button { min-height: 2.75rem; } }
+}
 /* Standalone links: a 24px-high hit area without moving anything (WCAG 2.5.8). Links inside sentences stay inline. */
 .link-tap { display: inline-block; padding-block: 4px; margin-block: -4px; }
 

@@ -34,16 +34,16 @@ export default function Hero({ t, cvHref }: Props) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${LINKS.email}`}
-              className="rounded-[3px] bg-ink px-4 py-3 font-medium sm:px-5 text-ground transition-colors duration-200 hover:bg-ink-2 active:scale-[0.98]"
+              className="btn"
             >
               {t.email}
             </a>
             {cvHref && (
-              <a href={cvHref} download className="rounded-[3px] border border-ui px-4 py-3 font-medium sm:px-5 transition-colors duration-200 hover:border-ink active:scale-[0.98]">
+              <a href={cvHref} download className="btn btn-quiet">
                 {t.cv}
               </a>
             )}
-            <a href={LINKS.booking} target="_blank" rel="noreferrer" className="link link-tap ml-1 font-medium">
+            <a href={LINKS.booking} target="_blank" rel="noreferrer" className="link link-tap font-medium">
               {t.booking}
             </a>
           </div>
